@@ -1,0 +1,297 @@
+/* ========================================
+   CUSTOMER (NORMAL USER) PAGES
+   Online reservation, restaurant / bar / souvenir ordering, My Orders
+   ======================================== */
+
+/* Normal users never see staff search or the staff notification bell. */
+body[data-role="user"] #global-search-wrap,
+body[data-role="user"] .mobile-search-btn,
+body[data-role="user"] .top-bar-icon[aria-label="Notifications"],
+body[data-role="user"] #notifications-dropdown {
+    display: none !important;
+}
+
+.modal-md { max-width: 640px; }
+.form-group-wide { grid-column: 1 / -1; }
+
+.customer-intro {
+    margin: 0 0 var(--space-4);
+    color: var(--gray-500);
+    font-size: 0.92rem;
+    line-height: 1.55;
+    max-width: 70ch;
+}
+
+.customer-muted { color: var(--gray-500); font-size: 0.85rem; }
+.customer-hint { margin: var(--space-3) 0 0; font-size: 0.85rem; color: var(--gray-500); }
+
+.customer-section-title {
+    margin: var(--space-6) 0 var(--space-3);
+    font-size: 1.1rem;
+}
+
+.customer-chip {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: var(--radius-full);
+    background: var(--primary-bg);
+    color: var(--primary);
+    font-size: 0.7rem;
+    font-weight: 600;
+    text-transform: capitalize;
+    vertical-align: middle;
+}
+
+/* ---------- Online reservation ---------- */
+
+.customer-search-card { padding: var(--space-4); }
+
+.customer-search-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: var(--space-4);
+}
+
+.customer-room-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: var(--space-4);
+}
+
+.customer-room-card,
+.customer-shop-card {
+    display: flex;
+    flex-direction: column;
+    background: var(--white);
+    border: 1px solid var(--gray-200);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+    overflow: hidden;
+}
+
+.customer-room-img,
+.customer-shop-img {
+    aspect-ratio: 16 / 10;
+    background: var(--gray-100);
+}
+
+.customer-room-img img,
+.customer-shop-img img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.customer-room-body,
+.customer-shop-body {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    padding: var(--space-4);
+    flex: 1;
+}
+
+.customer-room-body h4,
+.customer-shop-body h4 { margin: 0; font-size: 1rem; }
+
+.customer-room-body p {
+    margin: 0;
+    color: var(--gray-500);
+    font-size: 0.85rem;
+}
+
+.customer-room-facts {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    font-size: 0.82rem;
+    color: var(--gray-700);
+}
+
+.customer-room-foot {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: var(--space-3);
+    margin-top: auto;
+    padding-top: var(--space-3);
+}
+
+.customer-room-foot strong { font-size: 1.1rem; color: var(--primary); }
+.customer-room-total { font-size: 0.8rem; color: var(--gray-500); }
+
+.customer-empty {
+    grid-column: 1 / -1;
+    padding: var(--space-8) var(--space-4);
+    text-align: center;
+    color: var(--gray-500);
+}
+
+.customer-empty i { font-size: 1.8rem; margin-bottom: var(--space-2); }
+
+.customer-payment-info { margin-top: var(--space-6); padding: var(--space-4); }
+.customer-payment-info h4 { margin: 0 0 var(--space-2); }
+.customer-payment-info p { margin: var(--space-2) 0; font-size: 0.9rem; }
+.customer-method-list { margin: var(--space-2) 0; padding-left: var(--space-5); font-size: 0.9rem; }
+
+.table-empty-cell {
+    text-align: center;
+    color: var(--gray-500);
+    padding: var(--space-6) var(--space-4);
+}
+
+/* Booking summary */
+.customer-summary {
+    margin-top: var(--space-4);
+    padding: var(--space-4);
+    border-radius: var(--radius-md);
+    background: var(--gray-100);
+}
+
+.customer-summary-row {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--space-3);
+    padding: 4px 0;
+    font-size: 0.9rem;
+}
+
+.customer-summary-row.total {
+    font-weight: 700;
+    border-top: 1px solid var(--gray-200);
+    margin-top: 4px;
+    padding-top: 8px;
+}
+
+.customer-warning {
+    margin: 0 0 var(--space-3);
+    padding: 8px 12px;
+    border-radius: var(--radius-sm);
+    background: var(--warning-bg);
+    color: var(--warning);
+    font-size: 0.85rem;
+}
+
+/* ---------- Shops ---------- */
+
+.customer-shop-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 320px;
+    gap: var(--space-6);
+    align-items: start;
+}
+
+.customer-shop-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+    gap: var(--space-4);
+    margin-top: var(--space-4);
+}
+
+.customer-shop-card.is-unavailable { opacity: 0.6; }
+.customer-shop-price { font-weight: 700; color: var(--primary); }
+.customer-stock-note { margin-left: 6px; font-weight: 500; color: var(--warning); }
+
+.customer-shop-body .btn,
+.customer-shop-body .customer-qty { margin-top: auto; }
+
+.customer-qty {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border: 1px solid var(--gray-200);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+}
+
+.customer-qty button {
+    width: 40px;
+    height: 34px;
+    border: 0;
+    background: var(--primary-bg);
+    color: var(--primary);
+    cursor: pointer;
+}
+
+.customer-qty button:hover { background: var(--primary); color: var(--white); }
+.customer-qty span { font-weight: 700; }
+
+.customer-cart {
+    position: sticky;
+    top: calc(var(--space-6) + 56px);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    padding: var(--space-4);
+}
+
+.customer-cart h3 { margin: 0; font-size: 1.05rem; }
+
+.customer-cart-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+}
+
+.customer-cart-list li {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--space-3);
+    font-size: 0.9rem;
+}
+
+.customer-cart-list small { display: block; color: var(--gray-500); }
+
+.customer-cart-total {
+    display: flex;
+    justify-content: space-between;
+    padding: var(--space-3) 0;
+    border-top: 1px solid var(--gray-200);
+    font-size: 1rem;
+}
+
+.customer-cart-total strong { color: var(--primary); }
+
+@media (max-width: 900px) {
+    .customer-shop-layout { grid-template-columns: 1fr; }
+    .customer-cart { position: static; }
+}
+
+/* Filter controls on the shop pages */
+.customer-shop-main .filters-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    padding: var(--space-3);
+    background: var(--white);
+    border: 1px solid var(--gray-200);
+    border-radius: var(--radius-lg);
+}
+
+.customer-shop-main .filters-bar select,
+.customer-shop-main .filters-bar .search-input {
+    padding: 10px 12px;
+    border: 1px solid var(--gray-200);
+    border-radius: var(--radius-md);
+    background: var(--white);
+    font: inherit;
+}
+
+.customer-shop-main .filters-bar .search-input { flex: 1; min-width: 160px; }
+
+/* Shown when an item or room has no uploaded picture yet */
+.customer-room-img,
+.customer-shop-img {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.customer-noimg {
+    font-size: 2.5rem;
+    color: var(--gray-300);
+}

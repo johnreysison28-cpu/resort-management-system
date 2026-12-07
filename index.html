@@ -1,0 +1,1749 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0b2b27">
+    <meta name="description" content="Bakasyunan Resort Management System: reservations, front desk, dining, billing and reports in one place.">
+    <meta name="color-scheme" content="light">
+    <meta property="og:title" content="Bakasyunan Resort | Island stays, made easy">
+    <meta property="og:description" content="Comfortable rooms and villas, island dining, and one simple bill. Manage every guest moment from one calm workspace.">
+    <meta property="og:type" content="website">
+    <title>Bakasyunan Resort Management System</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="icon" type="image/svg+xml" href="assets/logo.svg">
+    <link rel="preload" as="image" href="assets/hero.jpg">
+
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <link rel="stylesheet" href="css/main.css?v=9">
+    <link rel="stylesheet" href="css/components.css?v=9">
+    <link rel="stylesheet" href="css/dashboard.css?v=9">
+    <link rel="stylesheet" href="css/forms.css?v=9">
+    <link rel="stylesheet" href="css/tables.css?v=9">
+    <link rel="stylesheet" href="css/modals.css?v=9">
+    <link rel="stylesheet" href="css/landing.css?v=9">
+    <link rel="stylesheet" href="css/enhancements.css?v=9">
+    <link rel="stylesheet" href="css/customer.css?v=9">
+    <link rel="stylesheet" href="css/print.css?v=9" media="print">
+
+    <!-- Only Chart.js is needed at startup. jsPDF and SheetJS load on demand (see js/data.js: loadLibrary) -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js" defer></script>
+</head>
+<body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <noscript>
+        <div class="noscript-banner">This app needs JavaScript enabled to load reservations, rooms, and reports.</div>
+    </noscript>
+    <div id="app">
+        <!-- Landing Page -->
+        <div id="landing-page" class="page active">
+            <header class="lp-nav">
+                <a href="#lp-home" class="lp-logo" aria-label="Bakasyunan Resort home"><i class="fas fa-umbrella-beach"></i> Bakasyunan <b>Resort</b></a>
+                <button type="button" class="lp-menu" aria-label="Open navigation menu" aria-expanded="false" aria-controls="lp-nav-links"><i class="fas fa-bars"></i></button>
+                <nav id="lp-nav-links" aria-label="Main navigation">
+                    <a href="#lp-home" class="active">Home</a>
+                    <a href="#lp-rooms">Rooms</a>
+                    <a href="#lp-amenities">Amenities</a>
+                    <a href="#lp-about">About Us</a>
+                    <a href="#lp-how">How It Works</a>
+                    <a href="#lp-contact">Contact</a>
+                </nav>
+                <button type="button" class="lp-btn lp-login" onclick="openLogin()"><i class="far fa-user"></i> Login / Register</button>
+            </header>
+
+            <section id="lp-home" class="lp-hero">
+                <div class="lp-hero-art" aria-hidden="true"></div>
+                <div class="lp-hero-text">
+                    <span class="lp-tag"><i class="fas fa-sun"></i> Your tropical getaway</span>
+                    <h1>Your perfect island<br>getaway<br><em>feels like home</em></h1>
+                    <p>Comfortable rooms and villas, easy island dining, and one simple bill. Rest well, eat well and enjoy every moment.</p>
+                    <div class="lp-cta">
+                        <a href="#lp-rooms" class="lp-btn"><i class="fas fa-house"></i> Browse Rooms</a>
+                        <a href="#lp-how" class="lp-btn lp-btn-light"><i class="fas fa-play"></i> How It Works</a>
+                    </div>
+                    <ul class="lp-trust" aria-label="Resort highlights">
+                        <li><strong>10</strong><span>Room types</span></li>
+                        <li><strong>24/7</strong><span>Front desk</span></li>
+                        <li><strong>3</strong><span>Dining spots</span></li>
+                    </ul>
+                </div>
+                <form id="lp-search" class="lp-search" aria-label="Search available rooms">
+                    <label><i class="far fa-calendar-check" aria-hidden="true"></i><span>Check-in<input type="date" name="checkIn" aria-label="Check-in date"></span></label>
+                    <label><i class="far fa-calendar-xmark" aria-hidden="true"></i><span>Check-out<input type="date" name="checkOut" aria-label="Check-out date"></span></label>
+                    <label><i class="far fa-user" aria-hidden="true"></i><span>Room type<select name="type" aria-label="Room type">
+                        <option value="">Any type</option><option value="single">Single</option><option value="double">Double</option>
+                        <option value="family">Family</option><option value="company">Company / Villa</option></select></span></label>
+                    <label><i class="fas fa-wallet" aria-hidden="true"></i><span>Budget per night<select name="budget" aria-label="Budget per night">
+                        <option value="">Any budget</option><option value="2500">Up to ₱2,500</option><option value="4000">Up to ₱4,000</option>
+                        <option value="6000">Up to ₱6,000</option><option value="15000">Up to ₱15,000</option></select></span></label>
+                    <button type="submit" class="lp-btn"><i class="fas fa-magnifying-glass"></i> Search Rooms</button>
+                </form>
+            </section>
+
+            <section id="lp-rooms" class="lp-section">
+                <div class="lp-section-head">
+                    <span class="lp-kicker">Stay with us</span>
+                    <h2>Rooms that fit your kind of getaway</h2>
+                    <p class="lp-sub" id="lp-result" role="status">Comfortable stays for solo travellers, couples, families and groups.</p>
+                </div>
+                <div id="lp-room-list" class="lp-grid"></div>
+            </section>
+
+            <section id="lp-amenities" class="lp-section lp-alt">
+                <div class="lp-section-head">
+                    <span class="lp-kicker">Everything on site</span>
+                    <h2>Amenities for easy island days</h2>
+                    <p class="lp-sub">From breakfast to a nightcap, everything can go on one room bill.</p>
+                </div>
+                <div class="lp-grid">
+                    <article class="lp-tile"><span class="lp-tile-icon"><i class="fas fa-utensils"></i></span><h3>Restaurant</h3><p>Filipino classics, fresh seafood and desserts.</p></article>
+                    <article class="lp-tile"><span class="lp-tile-icon"><i class="fas fa-martini-glass-citrus"></i></span><h3>Bar</h3><p>Fresh shakes, buko juice, beer and cocktails.</p></article>
+                    <article class="lp-tile"><span class="lp-tile-icon"><i class="fas fa-store"></i></span><h3>Souvenir shop</h3><p>Towels, straw hats, handicrafts and local treats.</p></article>
+                    <article class="lp-tile"><span class="lp-tile-icon"><i class="fas fa-receipt"></i></span><h3>Charge to room</h3><p>Put meals, drinks and shopping on one room bill.</p></article>
+                    <article class="lp-tile"><span class="lp-tile-icon"><i class="fas fa-broom"></i></span><h3>Housekeeping</h3><p>Rooms are cleaned and inspected by our team.</p></article>
+                    <article class="lp-tile"><span class="lp-tile-icon"><i class="fas fa-bed"></i></span><h3>Extra bedding</h3><p>Extra beds are available in most rooms.</p></article>
+                </div>
+            </section>
+
+            <section id="lp-about" class="lp-section lp-narrow">
+                <div class="lp-section-head">
+                    <span class="lp-kicker">About Bakasyunan</span>
+                    <h2>A quieter kind of island stay</h2>
+                </div>
+                <p>Bakasyunan Resort offers air-conditioned and non air-conditioned rooms for solo travellers, couples, families and company outings. Our front desk, housekeeping and dining teams work from one connected system so your stay stays simple.</p>
+                <div class="lp-about-points">
+                    <span><i class="fas fa-check"></i> Flexible room types</span>
+                    <span><i class="fas fa-check"></i> One folio for every charge</span>
+                    <span><i class="fas fa-check"></i> 50% down payment to confirm</span>
+                </div>
+            </section>
+
+            <section id="lp-how" class="lp-section lp-alt">
+                <div class="lp-section-head">
+                    <span class="lp-kicker">Simple from start to finish</span>
+                    <h2>How it works</h2>
+                    <p class="lp-sub">Four easy steps from browsing rooms to checking out.</p>
+                </div>
+                <ol class="lp-grid lp-steps">
+                    <li><span>1</span><h3>Search</h3><p>Pick your dates, room type and budget.</p></li>
+                    <li><span>2</span><h3>Inquire</h3><p>Call or email us about the room you like.</p></li>
+                    <li><span>3</span><h3>Reserve</h3><p>Pay the 50% down payment to confirm your booking.</p></li>
+                    <li><span>4</span><h3>Enjoy</h3><p>Check in and settle the balance with your room bill.</p></li>
+                </ol>
+            </section>
+
+            <section class="lp-cta-band">
+                <div>
+                    <span class="lp-kicker">Ready when you are</span>
+                    <h2>Plan your next island escape.</h2>
+                    <p>Browse rooms, check availability, or sign in to manage a reservation.</p>
+                </div>
+                <div class="lp-cta-actions">
+                    <a href="#lp-rooms" class="lp-btn lp-btn-light"><i class="fas fa-bed"></i> View rooms</a>
+                    <button type="button" class="lp-btn" onclick="openLogin()"><i class="fas fa-arrow-right-to-bracket"></i> Staff / Guest login</button>
+                </div>
+            </section>
+
+            <footer id="lp-contact" class="lp-footer">
+                <div class="lp-footer-main">
+                    <div>
+                        <span class="lp-logo"><i class="fas fa-umbrella-beach"></i> Bakasyunan <b>Resort</b></span>
+                        <p class="lp-footer-blurb">A calm island stay with warm Filipino hospitality.</p>
+                    </div>
+                    <div>
+                        <h3>Visit</h3>
+                        <p><i class="fas fa-location-dot"></i> <span data-setting="resortAddress"></span></p>
+                    </div>
+                    <div>
+                        <h3>Contact</h3>
+                        <p><i class="fas fa-phone"></i> <a data-setting="resortPhone" data-scheme="tel:"></a></p>
+                        <p><i class="fas fa-envelope"></i> <a data-setting="resortEmail" data-scheme="mailto:"></a></p>
+                    </div>
+                    <div>
+                        <h3>Explore</h3>
+                        <p><a href="#lp-rooms">Rooms</a></p>
+                        <p><a href="#lp-amenities">Amenities</a></p>
+                        <p><a href="#lp-how">How it works</a></p>
+                    </div>
+                </div>
+                <div class="lp-footer-bottom">
+                    <span>© <span id="lp-year"></span> Bakasyunan Resort &amp; Spa</span>
+                    <span>Built for smoother guest stays.</span>
+                </div>
+            </footer>
+        </div>
+
+        <!-- Login Page -->
+        <div id="login-page" class="page">
+            <div class="login-container">
+                <aside class="auth-aside" aria-hidden="true">
+                    <div>
+                        <span class="lp-tag"><i class="fas fa-umbrella-beach"></i> Bakasyunan Resort</span>
+                        <h2>Every guest moment, in one calm workspace.</h2>
+                        <p>Reservations, front desk, dining, billing and reports — designed to keep your team moving and your guests relaxed.</p>
+                    </div>
+                    <ul class="auth-features">
+                        <li><i class="fas fa-calendar-check"></i><span><strong>Front desk made simple</strong>Book, check in and check out without the paperwork.</span></li>
+                        <li><i class="fas fa-receipt"></i><span><strong>One folio per guest</strong>Meals, drinks and shopping stay on a single bill.</span></li>
+                        <li><i class="fas fa-chart-line"></i><span><strong>Clear daily picture</strong>Occupancy, revenue and outstanding balances at a glance.</span></li>
+                    </ul>
+                    <div class="auth-quote">
+                        <p>“The quiet kind of island stay — warm service, no fuss.”</p>
+                        <span>Bakasyunan Resort &amp; Spa</span>
+                    </div>
+                </aside>
+                <div class="login-card">
+                    <a href="#" class="lp-back" onclick="openLanding(); return false;"><i class="fas fa-arrow-left"></i> Back to home</a>
+                    <div class="login-header">
+                        <div class="logo">
+                            <i class="fas fa-umbrella-beach"></i>
+                            <span>Bakasyunan Resort</span>
+                        </div>
+                        <h1>Welcome back</h1>
+                        <p>Sign in to manage your resort</p>
+                    </div>
+                    <p id="first-run-hint" class="first-run-hint" hidden>No staff accounts exist yet. <a href="#" onclick="showRegister(); return false;">Create the administrator account</a> to get started.</p>
+                    <form id="login-form" class="login-form">
+                        <div class="form-group">
+                            <label for="login-email">Email Address</label>
+                            <div class="input-with-icon">
+                                <i class="fas fa-envelope"></i>
+                                <input type="email" id="login-email" name="email" placeholder="you@example.com" autocomplete="username" required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="login-password">Password</label>
+                            <div class="input-with-icon">
+                                <i class="fas fa-lock"></i>
+                                <input type="password" id="login-password" name="password" placeholder="Enter your password" autocomplete="current-password" required>
+                                <button type="button" class="toggle-password" onclick="togglePassword('login-password')" aria-label="Show password">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="form-options">
+                            <label class="checkbox-wrapper">
+                                <input type="checkbox" name="remember"> Remember me
+                            </label>
+                            <a href="#" class="forgot-password" onclick="showForgotPassword(); return false;">Forgot password?</a>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-full btn-lg">Sign In <i class="fas fa-arrow-right"></i></button>
+                    </form>
+                    <div class="guest-login">
+                        <button type="button" class="btn btn-outline btn-full" onclick="continueAsGuest()"><i class="fas fa-user"></i> Continue as guest</button>
+                    </div>
+                    <div class="login-footer">
+                        <p>Don't have an account? <a href="#" onclick="showRegister(); return false;">Register</a></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Register Page -->
+        <div id="register-page" class="page">
+            <div class="login-container">
+                <div class="login-card">
+                    <a href="#" class="lp-back" onclick="openLanding(); return false;"><i class="fas fa-arrow-left"></i> Back to home</a>
+                    <div class="login-header">
+                        <div class="logo">
+                            <i class="fas fa-umbrella-beach"></i>
+                            <span>Bakasyunan Resort</span>
+                        </div>
+                        <h1 id="register-title">Create Account</h1>
+                        <p id="register-subtitle">Register to book rooms online and order from our restaurant, bar and souvenir shop.</p>
+                    </div>
+                    <p id="register-first-run-note" class="first-run-hint" hidden>No accounts exist yet, so this first account becomes the <strong>Administrator</strong>. After that, the administrator assigns roles to everyone else.</p>
+                    <form id="register-form" class="login-form">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="reg-firstname">First Name</label>
+                                <input type="text" id="reg-firstname" name="firstName" placeholder="First name" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="reg-lastname">Last Name</label>
+                                <input type="text" id="reg-lastname" name="lastName" placeholder="Last name" required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="reg-email">Email Address</label>
+                            <div class="input-with-icon">
+                                <i class="fas fa-envelope"></i>
+                                <input type="email" id="reg-email" name="email" placeholder="Enter your email" required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="reg-phone">Phone Number</label>
+                            <div class="input-with-icon">
+                                <i class="fas fa-phone"></i>
+                                <input type="tel" id="reg-phone" name="phone" placeholder="Enter your phone" required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="reg-password">Password</label>
+                            <div class="input-with-icon">
+                                <i class="fas fa-lock"></i>
+                                <input type="password" id="reg-password" name="password" placeholder="Create password" required minlength="6" autocomplete="new-password">
+                                <button type="button" class="toggle-password" onclick="togglePassword('reg-password')" aria-label="Show password">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                            </div>
+                            <div class="password-strength" id="reg-password-strength" aria-live="polite">
+                                <span class="password-strength-bar"></span>
+                                <span class="password-strength-text">Use 6+ characters</span>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="reg-confirm">Confirm Password</label>
+                            <div class="input-with-icon">
+                                <i class="fas fa-lock"></i>
+                                <input type="password" id="reg-confirm" name="confirmPassword" placeholder="Confirm password" required autocomplete="new-password">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="checkbox-wrapper">
+                                <input type="checkbox" id="reg-terms" name="terms" required> I agree to the <a href="#" onclick="showLegal('Terms of Service'); return false;">Terms of Service</a> and <a href="#" onclick="showLegal('Privacy Policy'); return false;">Privacy Policy</a>
+                            </label>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-full btn-lg">Create Account</button>
+                    </form>
+                    <div class="login-footer">
+                        <p>Already have an account? <a href="#" onclick="showLogin()">Sign In</a></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Forgot Password Page -->
+        <div id="forgot-page" class="page">
+            <div class="login-container">
+                <div class="login-card">
+                    <a href="#" class="lp-back" onclick="openLanding(); return false;"><i class="fas fa-arrow-left"></i> Back to home</a>
+                    <div class="login-header">
+                        <div class="logo">
+                            <i class="fas fa-umbrella-beach"></i>
+                            <span>Bakasyunan Resort</span>
+                        </div>
+                        <h1>Forgot Password</h1>
+                        <p>Enter your email to reset your password</p>
+                    </div>
+                    <form id="forgot-form" class="login-form">
+                        <div class="form-group">
+                            <label for="forgot-email">Email Address</label>
+                            <div class="input-with-icon">
+                                <i class="fas fa-envelope"></i>
+                                <input type="email" id="forgot-email" name="email" placeholder="Enter your account email" autocomplete="username" required>
+                            </div>
+                            <span class="form-hint" id="forgot-hint">We'll verify the account on this device, then let you set a new password.</span>
+                        </div>
+                        <div id="forgot-step-2" hidden>
+                            <div class="form-group">
+                                <label for="forgot-new-password">New Password</label>
+                                <div class="input-with-icon">
+                                    <i class="fas fa-lock"></i>
+                                    <input type="password" id="forgot-new-password" name="newPassword" placeholder="At least 6 characters" minlength="6" autocomplete="new-password">
+                                    <button type="button" class="toggle-password" onclick="togglePassword('forgot-new-password')" aria-label="Show password">
+                                        <i class="fas fa-eye"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="forgot-confirm-password">Confirm New Password</label>
+                                <div class="input-with-icon">
+                                    <i class="fas fa-lock"></i>
+                                    <input type="password" id="forgot-confirm-password" name="confirmNewPassword" placeholder="Repeat new password" autocomplete="new-password">
+                                </div>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-full btn-lg" id="forgot-submit">Verify Email</button>
+                    </form>
+                    <div class="login-footer">
+                        <p>Remember your password? <a href="#" onclick="showLogin()">Sign In</a></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main App Layout -->
+        <div id="main-app" class="page">
+            <!-- Mobile sidebar backdrop -->
+            <div class="sidebar-backdrop" id="sidebar-backdrop" onclick="toggleSidebar(false)"></div>
+
+            <!-- Sidebar -->
+            <aside id="sidebar" class="sidebar">
+                <div class="sidebar-header">
+                    <div class="logo">
+                        <i class="fas fa-umbrella-beach"></i>
+                        <span>Bakasyunan Resort</span>
+                    </div>
+                    <button class="sidebar-toggle" onclick="toggleSidebar()" aria-label="Collapse sidebar">
+                        <i class="fas fa-chevron-left"></i>
+                    </button>
+                </div>
+                <nav class="sidebar-nav">
+                    <ul class="nav-menu">
+                        <li class="nav-item">
+                            <a href="#" class="nav-link active" data-page="dashboard">
+                                <i class="fas fa-tachometer-alt"></i>
+                                <span>Dashboard</span>
+                            </a>
+                        </li>
+                        <li class="nav-section"><span>Operations</span></li>
+                        <li class="nav-item">
+                            <a href="#" class="nav-link" data-page="rooms">
+                                <i class="fas fa-bed"></i>
+                                <span>Room Management</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="#" class="nav-link" data-page="reservations">
+                                <i class="fas fa-calendar-check"></i>
+                                <span>Reservations</span>
+                                <span class="nav-badge" id="pending-reservations-badge">0</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="#" class="nav-link" data-page="checkin">
+                                <i class="fas fa-door-open"></i>
+                                <span>Check-in</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="#" class="nav-link" data-page="checkout">
+                                <i class="fas fa-door-closed"></i>
+                                <span>Check-out</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="#" class="nav-link" data-page="guests">
+                                <i class="fas fa-users"></i>
+                                <span>Guest Management</span>
+                            </a>
+                        </li>
+                        <li class="nav-section"><span>Sales & Services</span></li>
+                        <li class="nav-item">
+                            <a href="#" class="nav-link" data-page="restaurant">
+                                <i class="fas fa-utensils"></i>
+                                <span>Restaurant</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="#" class="nav-link" data-page="bar">
+                                <i class="fas fa-wine-glass-alt"></i>
+                                <span>Bar</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="#" class="nav-link" data-page="souvenir">
+                                <i class="fas fa-store"></i>
+                                <span>Souvenir Shop</span>
+                            </a>
+                        </li>
+                        <li class="nav-section"><span>Management</span></li>
+                        <li class="nav-item">
+                            <a href="#" class="nav-link" data-page="payments">
+                                <i class="fas fa-credit-card"></i>
+                                <span>Payments & Billing</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="#" class="nav-link" data-page="inventory">
+                                <i class="fas fa-boxes"></i>
+                                <span>Inventory</span>
+                                <span class="nav-badge warning" id="low-stock-badge">0</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="#" class="nav-link" data-page="housekeeping">
+                                <i class="fas fa-broom"></i>
+                                <span>Housekeeping</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="#" class="nav-link" data-page="reports">
+                                <i class="fas fa-chart-bar"></i>
+                                <span>Reports</span>
+                            </a>
+                        </li>
+                        <li class="nav-section"><span>Administration</span></li>
+                        <li class="nav-item">
+                            <a href="#" class="nav-link" data-page="users">
+                                <i class="fas fa-user-cog"></i>
+                                <span>User Management</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="#" class="nav-link" data-page="settings">
+                                <i class="fas fa-cog"></i>
+                                <span>Settings</span>
+                            </a>
+                        </li>
+                        <li class="nav-section"><span>Online Services</span></li>
+                        <li class="nav-item">
+                            <a href="#" class="nav-link" data-page="my-reservations">
+                                <i class="fas fa-calendar-check"></i>
+                                <span>Online Reservation</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="#" class="nav-link" data-page="shop-restaurant">
+                                <i class="fas fa-utensils"></i>
+                                <span>Restaurant</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="#" class="nav-link" data-page="shop-bar">
+                                <i class="fas fa-martini-glass-citrus"></i>
+                                <span>Bar</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="#" class="nav-link" data-page="shop-souvenir">
+                                <i class="fas fa-gift"></i>
+                                <span>Souvenir Shop</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="#" class="nav-link" data-page="my-orders">
+                                <i class="fas fa-receipt"></i>
+                                <span>My Orders</span>
+                            </a>
+                        </li>
+                        <li class="nav-section"><span>Guest Portal</span></li>
+                        <li class="nav-item">
+                            <a href="#" class="nav-link" data-page="guest-portal">
+                                <i class="fas fa-portal-enter"></i>
+                                <span>Guest Portal</span>
+                            </a>
+                        </li>
+                    </ul>
+                </nav>
+                <div class="sidebar-footer">
+                    <div class="user-info">
+                        <div class="user-avatar" id="sidebar-user-avatar">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <div class="user-details">
+                            <span class="user-name" id="sidebar-user-name">User</span>
+                            <span class="user-role" id="sidebar-user-role">Role</span>
+                        </div>
+                    </div>
+                    <button class="btn btn-outline btn-full" onclick="logout()">
+                        <i class="fas fa-sign-out-alt"></i> Logout
+                    </button>
+                </div>
+            </aside>
+
+            <!-- Top Bar -->
+            <header class="top-bar">
+                <button class="mobile-menu-btn" onclick="toggleSidebar()" aria-label="Toggle navigation">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <div class="page-title" id="page-title">Dashboard</div>
+                <div class="sync-status" data-sync-status data-state="loading" role="status" aria-live="polite">
+                    <span class="sync-dot"></span>
+                    <span class="sync-label">Loading…</span>
+                </div>
+                <div class="top-bar-actions">
+                    <div class="search-box" id="global-search-wrap">
+                        <i class="fas fa-search" aria-hidden="true"></i>
+                        <input type="search" id="global-search" placeholder="Search rooms, guests, reservations…" aria-label="Search the resort" autocomplete="off" oninput="globalSearch(this.value)">
+                        <kbd class="search-kbd">/</kbd>
+                        <div class="global-search-results" id="global-search-results" role="listbox" aria-label="Search results"></div>
+                    </div>
+                    <button class="top-bar-icon mobile-search-btn" type="button" onclick="focusGlobalSearch()" aria-label="Search"><i class="fas fa-search"></i></button>
+                    <button class="top-bar-icon" type="button" onclick="toggleNotifications()" aria-label="Notifications" aria-expanded="false">
+                        <i class="fas fa-bell"></i>
+                        <span class="notification-badge" id="notification-count">0</span>
+                    </button>
+                    <div class="user-menu">
+                        <button class="user-menu-trigger" type="button" onclick="toggleUserMenu()" aria-label="Open account menu">
+                            <span class="user-avatar" id="topbar-user-avatar"><i class="fas fa-user"></i></span>
+                            <span class="user-menu-name" id="topbar-user-name">User</span>
+                            <i class="fas fa-chevron-down user-menu-caret" aria-hidden="true"></i>
+                        </button>
+                        <div class="user-dropdown" id="user-dropdown">
+                            <div class="dropdown-header">
+                                <span id="dropdown-user-name">User</span>
+                                <span id="dropdown-user-role" class="role-badge">Admin</span>
+                            </div>
+                            <a href="#" class="dropdown-item" onclick="showProfile(); return false;">
+                                <i class="fas fa-user"></i> Profile
+                            </a>
+                            <a href="#" class="dropdown-item" onclick="showChangePassword(); return false;">
+                                <i class="fas fa-key"></i> Change Password
+                            </a>
+                            <div class="dropdown-divider"></div>
+                            <a href="#" class="dropdown-item" onclick="logout(); return false;">
+                                <i class="fas fa-sign-out-alt"></i> Logout
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Main Content -->
+            <main id="main-content" class="main-content" tabindex="-1">
+                <!-- Dashboard Page -->
+                <div id="page-dashboard" class="page-content active">
+                    <div class="dashboard-header">
+                        <h2>Dashboard</h2>
+                        <div class="date-range-selector">
+                            <select id="dashboard-date-range" onchange="loadDashboard()">
+                                <option value="today">Today</option>
+                                <option value="week" selected>This Week</option>
+                                <option value="month">This Month</option>
+                                <option value="year">This Year</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Stats Cards -->
+                    <div class="stats-grid" id="stats-grid">
+                        <!-- 9 placeholders: js/dashboard.js fills each one in order -->
+                        <div class="stat-card skeleton" aria-hidden="true">
+                            <div class="stat-icon"></div>
+                            <div class="stat-content">
+                                <div class="stat-value">&nbsp;</div>
+                                <div class="stat-label">&nbsp;</div>
+                            </div>
+                        </div>
+                        <div class="stat-card skeleton" aria-hidden="true">
+                            <div class="stat-icon"></div>
+                            <div class="stat-content">
+                                <div class="stat-value">&nbsp;</div>
+                                <div class="stat-label">&nbsp;</div>
+                            </div>
+                        </div>
+                        <div class="stat-card skeleton" aria-hidden="true">
+                            <div class="stat-icon"></div>
+                            <div class="stat-content">
+                                <div class="stat-value">&nbsp;</div>
+                                <div class="stat-label">&nbsp;</div>
+                            </div>
+                        </div>
+                        <div class="stat-card skeleton" aria-hidden="true">
+                            <div class="stat-icon"></div>
+                            <div class="stat-content">
+                                <div class="stat-value">&nbsp;</div>
+                                <div class="stat-label">&nbsp;</div>
+                            </div>
+                        </div>
+                        <div class="stat-card skeleton" aria-hidden="true">
+                            <div class="stat-icon"></div>
+                            <div class="stat-content">
+                                <div class="stat-value">&nbsp;</div>
+                                <div class="stat-label">&nbsp;</div>
+                            </div>
+                        </div>
+                        <div class="stat-card skeleton" aria-hidden="true">
+                            <div class="stat-icon"></div>
+                            <div class="stat-content">
+                                <div class="stat-value">&nbsp;</div>
+                                <div class="stat-label">&nbsp;</div>
+                            </div>
+                        </div>
+                        <div class="stat-card skeleton" aria-hidden="true">
+                            <div class="stat-icon"></div>
+                            <div class="stat-content">
+                                <div class="stat-value">&nbsp;</div>
+                                <div class="stat-label">&nbsp;</div>
+                            </div>
+                        </div>
+                        <div class="stat-card skeleton" aria-hidden="true">
+                            <div class="stat-icon"></div>
+                            <div class="stat-content">
+                                <div class="stat-value">&nbsp;</div>
+                                <div class="stat-label">&nbsp;</div>
+                            </div>
+                        </div>
+                        <div class="stat-card skeleton" aria-hidden="true">
+                            <div class="stat-icon"></div>
+                            <div class="stat-content">
+                                <div class="stat-value">&nbsp;</div>
+                                <div class="stat-label">&nbsp;</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Quick actions -->
+                    <div class="quick-actions" aria-label="Quick actions">
+                        <div class="quick-actions-head">
+                            <h3>Quick actions</h3>
+                            <span>Jump straight to the work that matters today.</span>
+                        </div>
+                        <div class="quick-action-grid">
+                            <button type="button" class="quick-action" onclick="openReservationModal()">
+                                <span class="quick-action-icon primary"><i class="fas fa-calendar-plus"></i></span>
+                                <span><strong>New reservation</strong><small>Book a room and guest</small></span>
+                                <i class="fas fa-arrow-right"></i>
+                            </button>
+                            <button type="button" class="quick-action" onclick="navigateTo('checkin')">
+                                <span class="quick-action-icon success"><i class="fas fa-door-open"></i></span>
+                                <span><strong>Check a guest in</strong><small>Find a reservation or walk-in</small></span>
+                                <i class="fas fa-arrow-right"></i>
+                            </button>
+                            <button type="button" class="quick-action" onclick="openPaymentModal()">
+                                <span class="quick-action-icon info"><i class="fas fa-credit-card"></i></span>
+                                <span><strong>Record payment</strong><small>Down payments and balances</small></span>
+                                <i class="fas fa-arrow-right"></i>
+                            </button>
+                            <button type="button" class="quick-action" onclick="navigateTo('reports')">
+                                <span class="quick-action-icon warning"><i class="fas fa-chart-line"></i></span>
+                                <span><strong>View reports</strong><small>Revenue, occupancy and sales</small></span>
+                                <i class="fas fa-arrow-right"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Charts Row -->
+                    <div class="charts-grid">
+                        <div class="chart-card">
+                            <div class="chart-header">
+                                <h3>Revenue Overview</h3>
+                                <select id="revenue-chart-period" onchange="updateRevenueChart()">
+                                    <option value="daily">Daily</option>
+                                    <option value="weekly">Weekly</option>
+                                    <option value="monthly" selected>Monthly</option>
+                                </select>
+                            </div>
+                            <div class="chart-container">
+                                <canvas id="revenue-chart"></canvas>
+                            </div>
+                        </div>
+                        <div class="chart-card">
+                            <div class="chart-header">
+                                <h3>Room Occupancy</h3>
+                            </div>
+                            <div class="chart-container">
+                                <canvas id="occupancy-chart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="charts-grid">
+                        <div class="chart-card">
+                            <div class="chart-header">
+                                <h3>Reservation Trends</h3>
+                            </div>
+                            <div class="chart-container">
+                                <canvas id="reservation-chart"></canvas>
+                            </div>
+                        </div>
+                        <div class="chart-card">
+                            <div class="chart-header">
+                                <h3>Sales by Department</h3>
+                            </div>
+                            <div class="chart-container">
+                                <canvas id="department-sales-chart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Recent Activity -->
+                    <div class="activity-section">
+                        <div class="section-header">
+                            <h3>Recent Activity</h3>
+                            <a href="#" class="view-all" onclick="navigateTo('reservations')">View All</a>
+                        </div>
+                        <div class="activity-list" id="recent-activity">
+                            <!-- Populated by JS -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Room Management Page -->
+                <div id="page-rooms" class="page-content">
+                    <div class="page-header">
+                        <h2>Room Management</h2>
+                        <button class="btn btn-primary" onclick="openRoomModal()">
+                            <i class="fas fa-plus"></i> Add Room
+                        </button>
+                    </div>
+                    <div class="filters-bar">
+                        <div class="filter-group">
+                            <select id="room-category-filter" onchange="filterRooms()">
+                                <option value="">All Categories</option>
+                                <option value="non-ac">Non-Air-Conditioned</option>
+                                <option value="ac">Air-Conditioned</option>
+                            </select>
+                            <select id="room-type-filter" onchange="filterRooms()">
+                                <option value="">All Types</option>
+                                <option value="single">Single</option>
+                                <option value="double">Double / Couple</option>
+                                <option value="family">Family</option>
+                                <option value="company">Company / Group</option>
+                            </select>
+                            <select id="room-status-filter" onchange="filterRooms()">
+                                <option value="">All Status</option>
+                                <option value="available">Available</option>
+                                <option value="reserved">Reserved</option>
+                                <option value="occupied">Occupied</option>
+                                <option value="maintenance">Under Maintenance</option>
+                                <option value="cleaning">Cleaning</option>
+                            </select>
+                        </div>
+                        <input type="text" class="search-input" placeholder="Search rooms..." oninput="filterRooms()">
+                    </div>
+                    <div class="table-container">
+                        <table class="data-table" id="rooms-table">
+                            <thead>
+                                <tr>
+                                    <th>Room #</th>
+                                    <th>Category</th>
+                                    <th>Type</th>
+                                    <th>Rate/Night</th>
+                                    <th>Max Occupancy</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="rooms-tbody">
+                                <!-- Populated by JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Reservations Page -->
+                <div id="page-reservations" class="page-content">
+                    <div class="page-header">
+                        <h2>Reservation Management</h2>
+                        <button class="btn btn-primary" onclick="openReservationModal()">
+                            <i class="fas fa-plus"></i> New Reservation
+                        </button>
+                    </div>
+                    <div class="filters-bar">
+                        <div class="filter-group">
+                            <select id="res-status-filter" onchange="filterReservations()">
+                                <option value="">All Status</option>
+                                <option value="pending">Pending</option>
+                                <option value="confirmed">Confirmed</option>
+                                <option value="cancelled">Cancelled</option>
+                                <option value="checked-in">Checked In</option>
+                                <option value="completed">Completed</option>
+                            </select>
+                            <input type="date" id="res-date-from" onchange="filterReservations()">
+                            <input type="date" id="res-date-to" onchange="filterReservations()">
+                        </div>
+                        <input type="text" class="search-input" placeholder="Search reservations..." oninput="filterReservations()">
+                    </div>
+                    <div class="table-container">
+                        <table class="data-table" id="reservations-table">
+                            <thead>
+                                <tr>
+                                    <th>Ref #</th>
+                                    <th>Guest</th>
+                                    <th>Room</th>
+                                    <th>Check-in</th>
+                                    <th>Check-out</th>
+                                    <th>Guests</th>
+                                    <th>Total Cost</th>
+                                    <th>Down Payment</th>
+                                    <th>Balance</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="reservations-tbody">
+                                <!-- Populated by JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Check-in Page -->
+                <div id="page-checkin" class="page-content">
+                    <div class="page-header">
+                        <h2>Check-in Management</h2>
+                    </div>
+                    <div class="checkin-layout">
+                        <div class="checkin-search">
+                            <div class="card">
+                                <h3>Find Reservation</h3>
+                                <div class="form-group">
+                                    <label>Reservation Reference</label>
+                                    <div class="input-with-icon">
+                                        <i class="fas fa-hashtag"></i>
+                                        <input type="text" id="checkin-ref-search" placeholder="Enter reference #" onkeypress="if(event.key==='Enter') searchCheckinReservation()">
+                                    </div>
+                                </div>
+                                <button class="btn btn-primary btn-full" onclick="searchCheckinReservation()">
+                                    <i class="fas fa-search"></i> Search
+                                </button>
+                                <hr>
+                                <h3>Walk-in Guest</h3>
+                                <button class="btn btn-outline btn-full" onclick="openWalkinCheckin()">
+                                    <i class="fas fa-user-plus"></i> Check-in Walk-in
+                                </button>
+                                <hr>
+                                <h3>Arriving soon</h3>
+                                <div id="checkin-recent-reservations" class="recent-list">
+                                    <p class="recent-list-empty">Confirmed reservations will appear here.</p>
+                                </div>
+                            </div>
+                            <div class="card" id="checkin-reservation-details" style="display: none;">
+                                <h3>Reservation Details</h3>
+                                <div id="checkin-res-info"></div>
+                                <div class="form-group">
+                                    <label>Actual Number of Guests</label>
+                                    <input type="number" id="checkin-actual-guests" min="1" value="1">
+                                </div>
+                                <div class="form-group">
+                                    <label>Additional Beds/Mattresses</label>
+                                    <select id="checkin-additional-beds">
+                                        <option value="0">None</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label>Room Assignment</label>
+                                    <select id="checkin-room-assignment">
+                                        <option value="">Auto-assign available room</option>
+                                    </select>
+                                </div>
+                                <div id="checkin-payment-info" class="payment-info"></div>
+                                <button class="btn btn-success btn-full" onclick="processCheckin()">
+                                    <i class="fas fa-check"></i> Confirm Check-in
+                                </button>
+                            </div>
+                        </div>
+                        <div class="checkin-rooms">
+                            <h3>Available Rooms</h3>
+                            <div class="table-container">
+                                <table class="data-table" id="checkin-rooms-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Room #</th>
+                                            <th>Type</th>
+                                            <th>Rate</th>
+                                            <th>Status</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="checkin-rooms-tbody">
+                                        <!-- Populated by JS -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Check-out Page -->
+                <div id="page-checkout" class="page-content">
+                    <div class="page-header">
+                        <h2>Check-out Management</h2>
+                    </div>
+                    <div class="checkout-layout">
+                        <div class="checkout-search">
+                            <div class="card">
+                                <h3>Find Guest to Check-out</h3>
+                                <div class="form-group">
+                                    <label>Search by</label>
+                                    <select id="checkout-search-type" onchange="currentCheckoutSearch.type=this.value; updateCheckoutSearchPlaceholder()">
+                                        <option value="room">Room Number</option>
+                                        <option value="guest">Guest Name</option>
+                                        <option value="ref">Reference #</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <div class="input-with-icon">
+                                        <i class="fas fa-search"></i>
+                                        <input type="text" id="checkout-search" placeholder="Enter search term" onkeypress="if(event.key==='Enter') searchCheckout()">
+                                    </div>
+                                </div>
+                                <button class="btn btn-primary btn-full" onclick="searchCheckout()">
+                                    <i class="fas fa-search"></i> Search
+                                </button>
+                                <hr>
+                                <h3>Active stays</h3>
+                                <div id="checkout-recent-checkins" class="recent-list">
+                                    <p class="recent-list-empty">Guests who are checked in will appear here.</p>
+                                </div>
+                            </div>
+                            <div class="card" id="checkout-guest-info" style="display: none;">
+                                <h3>Guest Information</h3>
+                                <div id="checkout-guest-details"></div>
+                            </div>
+                        </div>
+                        <div class="checkout-billing">
+                            <div class="card empty-panel" id="checkout-empty-state">
+                                <div class="empty-state">
+                                    <i class="fas fa-receipt empty-state-icon"></i>
+                                    <h3 class="empty-state-title">No guest selected</h3>
+                                    <p class="empty-state-message">Search by room number, guest name or reservation reference to open the final billing statement.</p>
+                                </div>
+                            </div>
+                            <div class="card" id="checkout-billing-card" style="display: none;">
+                                <h3>Final Billing Statement</h3>
+                                <div id="checkout-billing-details"></div>
+                                <div class="billing-summary">
+                                    <div class="summary-row">
+                                        <span>Subtotal</span>
+                                        <span id="checkout-subtotal">₱0.00</span>
+                                    </div>
+                                    <div class="summary-row">
+                                        <span>Discount</span>
+                                        <input type="number" id="checkout-discount" value="0" min="0" oninput="calculateCheckoutTotal()">
+                                    </div>
+                                    <div class="summary-row total">
+                                        <span>Total Due</span>
+                                        <span id="checkout-total">₱0.00</span>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label>Payment Method</label>
+                                    <select id="checkout-payment-method">
+                                        <option value="cash">Cash</option>
+                                        <option value="gcash">GCash</option>
+                                        <option value="maya">Maya</option>
+                                        <option value="bank">Bank Transfer</option>
+                                        <option value="other">Other</option>
+                                    </select>
+                                </div>
+                                <div class="form-group" id="checkout-payment-ref-group" style="display: none;">
+                                    <label>Reference Number</label>
+                                    <input type="text" id="checkout-payment-ref" placeholder="Transaction reference">
+                                </div>
+                                <button class="btn btn-success btn-full" onclick="processCheckout()">
+                                    <i class="fas fa-credit-card"></i> Process Payment & Check-out
+                                </button>
+                                <button class="btn btn-outline btn-full" onclick="printBillingStatement()">
+                                    <i class="fas fa-print"></i> Print Billing Statement
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Guests Page -->
+                <div id="page-guests" class="page-content">
+                    <div class="page-header">
+                        <h2>Guest Management</h2>
+                        <button class="btn btn-primary" onclick="openGuestModal()">
+                            <i class="fas fa-plus"></i> Add Guest
+                        </button>
+                    </div>
+                    <div class="filters-bar">
+                        <input type="text" class="search-input" placeholder="Search guests..." oninput="filterGuests()">
+                    </div>
+                    <div class="table-container">
+                        <table class="data-table" id="guests-table">
+                            <thead>
+                                <tr>
+                                    <th>Guest ID</th>
+                                    <th>Name</th>
+                                    <th>Email</th>
+                                    <th>Phone</th>
+                                    <th>ID Type</th>
+                                    <th>ID Number</th>
+                                    <th>Total Stays</th>
+                                    <th>Last Stay</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="guests-tbody">
+                                <!-- Populated by JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Payments Page -->
+                <div id="page-payments" class="page-content">
+                    <div class="page-header">
+                        <h2>Payments & Billing</h2>
+                        <button class="btn btn-primary" onclick="openPaymentModal()">
+                            <i class="fas fa-plus"></i> Record Payment
+                        </button>
+                    </div>
+                    <div class="filters-bar">
+                        <div class="filter-group">
+                            <select id="payment-type-filter" onchange="filterPayments()">
+                                <option value="">All Types</option>
+                                <option value="downpayment">Down Payment</option>
+                                <option value="partial">Partial Payment</option>
+                                <option value="full">Full Payment</option>
+                                <option value="additional">Additional Payment</option>
+                                <option value="refund">Refund</option>
+                            </select>
+                            <select id="payment-method-filter" onchange="filterPayments()">
+                                <option value="">All Methods</option>
+                                <option value="cash">Cash</option>
+                                <option value="gcash">GCash</option>
+                                <option value="maya">Maya</option>
+                                <option value="bank">Bank Transfer</option>
+                                <option value="other">Other</option>
+                            </select>
+                            <input type="date" id="payment-date-from" onchange="filterPayments()">
+                            <input type="date" id="payment-date-to" onchange="filterPayments()">
+                        </div>
+                        <input type="text" class="search-input" placeholder="Search payments..." oninput="filterPayments()">
+                    </div>
+                    <div class="table-container">
+                        <table class="data-table" id="payments-table">
+                            <thead>
+                                <tr>
+                                    <th>Date</th>
+                                    <th>Reference</th>
+                                    <th>Guest</th>
+                                    <th>Type</th>
+                                    <th>Method</th>
+                                    <th>Amount</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="payments-tbody">
+                                <!-- Populated by JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Restaurant Page -->
+                <div id="page-restaurant" class="page-content">
+                    <div class="page-header">
+                        <h2>Restaurant Management</h2>
+                        <div class="header-actions">
+                            <button class="btn btn-primary" onclick="openFoodItemModal()">
+                                <i class="fas fa-plus"></i> Add Menu Item
+                            </button>
+                            <button class="btn btn-success" onclick="openRestaurantOrderModal()">
+                                <i class="fas fa-utensils"></i> New Order
+                            </button>
+                        </div>
+                    </div>
+                    <div class="restaurant-layout">
+                        <div class="menu-section">
+                            <div class="filters-bar">
+                                <select id="food-category-filter" onchange="filterFoodItems()">
+                                    <option value="">All Categories</option>
+                                </select>
+                                <input type="text" class="search-input" placeholder="Search menu..." oninput="filterFoodItems()">
+                            </div>
+                            <div class="table-container">
+                                <table class="data-table" id="food-items-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Item</th>
+                                            <th>Category</th>
+                                            <th>Price</th>
+                                            <th>Status</th>
+                                            <th>Actions</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="food-items-tbody">
+                                        <!-- Populated by JS -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                        <div class="orders-section">
+                            <h3>Today's Orders</h3>
+                            <div class="table-container">
+                                <table class="data-table" id="restaurant-orders-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Order #</th>
+                                            <th>Guest/Room</th>
+                                            <th>Items</th>
+                                            <th>Total</th>
+                                            <th>Payment</th>
+                                            <th>Status</th>
+                                            <th>Time</th>
+                                            <th>Action</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="restaurant-orders-tbody">
+                                        <!-- Populated by JS -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Bar Page -->
+                <div id="page-bar" class="page-content">
+                    <div class="page-header">
+                        <h2>Bar Management</h2>
+                        <div class="header-actions">
+                            <button class="btn btn-primary" onclick="openBeverageModal()">
+                                <i class="fas fa-plus"></i> Add Beverage
+                            </button>
+                            <button class="btn btn-success" onclick="openBarOrderModal()">
+                                <i class="fas fa-plus"></i> New Order
+                            </button>
+                        </div>
+                    </div>
+                    <div class="restaurant-layout">
+                        <div class="menu-section">
+                            <div class="filters-bar">
+                                <select id="beverage-category-filter" onchange="filterBeverages()">
+                                    <option value="">All Categories</option>
+                                </select>
+                                <input type="text" class="search-input" placeholder="Search beverages..." oninput="filterBeverages()">
+                            </div>
+                            <div class="table-container">
+                                <table class="data-table" id="beverages-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Item</th>
+                                            <th>Category</th>
+                                            <th>Price</th>
+                                            <th>Stock</th>
+                                            <th>Status</th>
+                                            <th>Actions</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="beverages-tbody">
+                                        <!-- Populated by JS -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                        <div class="orders-section">
+                            <h3>Today's Orders</h3>
+                            <div class="table-container">
+                                <table class="data-table" id="bar-orders-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Order #</th>
+                                            <th>Guest/Room</th>
+                                            <th>Items</th>
+                                            <th>Total</th>
+                                            <th>Payment</th>
+                                            <th>Status</th>
+                                            <th>Time</th>
+                                            <th>Action</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="bar-orders-tbody">
+                                        <!-- Populated by JS -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Souvenir Shop Page -->
+                <div id="page-souvenir" class="page-content">
+                    <div class="page-header">
+                        <h2>Souvenir Shop Management</h2>
+                        <div class="header-actions">
+                            <button class="btn btn-primary" onclick="openSouvenirModal()">
+                                <i class="fas fa-plus"></i> Add Product
+                            </button>
+                            <button class="btn btn-success" onclick="openSouvenirOrderModal()">
+                                <i class="fas fa-plus"></i> New Sale
+                            </button>
+                        </div>
+                    </div>
+                    <div class="restaurant-layout">
+                        <div class="menu-section">
+                            <div class="filters-bar">
+                                <select id="souvenir-category-filter" onchange="filterSouvenirs()">
+                                    <option value="">All Categories</option>
+                                </select>
+                                <input type="text" class="search-input" placeholder="Search products..." oninput="filterSouvenirs()">
+                            </div>
+                            <div class="table-container">
+                                <table class="data-table" id="souvenirs-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Product</th>
+                                            <th>Category</th>
+                                            <th>Price</th>
+                                            <th>Stock</th>
+                                            <th>Status</th>
+                                            <th>Actions</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="souvenirs-tbody">
+                                        <!-- Populated by JS -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                        <div class="orders-section">
+                            <h3>Today's Sales</h3>
+                            <div class="table-container">
+                                <table class="data-table" id="souvenir-orders-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Order #</th>
+                                            <th>Guest/Room</th>
+                                            <th>Items</th>
+                                            <th>Total</th>
+                                            <th>Payment</th>
+                                            <th>Status</th>
+                                            <th>Time</th>
+                                            <th>Action</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="souvenir-orders-tbody">
+                                        <!-- Populated by JS -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Inventory Page -->
+                <div id="page-inventory" class="page-content">
+                    <div class="page-header">
+                        <h2>Inventory Management</h2>
+                        <button class="btn btn-primary" onclick="openInventoryModal()">
+                            <i class="fas fa-plus"></i> Add Product
+                        </button>
+                    </div>
+                    <div class="filters-bar">
+                        <div class="filter-group">
+                            <select id="inventory-dept-filter" onchange="filterInventory()">
+                                <option value="">All Departments</option>
+                                <option value="restaurant">Restaurant</option>
+                                <option value="bar">Bar</option>
+                                <option value="souvenir">Souvenir Shop</option>
+                            </select>
+                            <select id="inventory-stock-filter" onchange="filterInventory()">
+                                <option value="">All Stock Levels</option>
+                                <option value="low">Low Stock</option>
+                                <option value="out">Out of Stock</option>
+                                <option value="ok">In Stock</option>
+                            </select>
+                        </div>
+                        <input type="text" class="search-input" placeholder="Search inventory..." oninput="filterInventory()">
+                    </div>
+                    <div class="table-container">
+                        <table class="data-table" id="inventory-table">
+                            <thead>
+                                <tr>
+                                    <th>Product</th>
+                                    <th>Department</th>
+                                    <th>Category</th>
+                                    <th>Current Stock</th>
+                                    <th>Min Stock</th>
+                                    <th>Unit Cost</th>
+                                    <th>Value</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="inventory-tbody">
+                                <!-- Populated by JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Housekeeping Page -->
+                <div id="page-housekeeping" class="page-content">
+                    <div class="page-header">
+                        <h2>Housekeeping Management</h2>
+                    </div>
+                    <div class="filters-bar">
+                        <div class="filter-group">
+                            <select id="hk-status-filter" onchange="filterHousekeeping()">
+                                <option value="">All Status</option>
+                                <option value="pending">Pending</option>
+                                <option value="in-progress">In Progress</option>
+                                <option value="completed">Completed</option>
+                                <option value="inspected">Inspected</option>
+                            </select>
+                            <input type="date" id="hk-date" value="" onchange="filterHousekeeping()">
+                        </div>
+                    </div>
+                    <div class="table-container">
+                        <table class="data-table" id="housekeeping-table">
+                            <thead>
+                                <tr>
+                                    <th>Room</th>
+                                    <th>Status</th>
+                                    <th>Assigned To</th>
+                                    <th>Start Time</th>
+                                    <th>End Time</th>
+                                    <th>Inspection</th>
+                                    <th>Notes</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="housekeeping-tbody">
+                                <!-- Populated by JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Reports Page -->
+                <div id="page-reports" class="page-content">
+                    <div class="page-header">
+                        <h2>Reports & Analytics</h2>
+                    </div>
+                    <div class="reports-grid">
+                        <div class="report-category">
+                            <h3><i class="fas fa-calendar-check"></i> Reservation Reports</h3>
+                            <div class="report-buttons">
+                                <button class="btn btn-outline" onclick="generateReport('daily-reservations')">Daily Reservations</button>
+                                <button class="btn btn-outline" onclick="generateReport('weekly-reservations')">Weekly Reservations</button>
+                                <button class="btn btn-outline" onclick="generateReport('monthly-reservations')">Monthly Reservations</button>
+                                <button class="btn btn-outline" onclick="generateReport('cancelled-reservations')">Cancelled Reservations</button>
+                                <button class="btn btn-outline" onclick="generateReport('confirmed-reservations')">Confirmed Reservations</button>
+                            </div>
+                        </div>
+                        <div class="report-category">
+                            <h3><i class="fas fa-bed"></i> Room Reports</h3>
+                            <div class="report-buttons">
+                                <button class="btn btn-outline" onclick="generateReport('room-availability')">Room Availability</button>
+                                <button class="btn btn-outline" onclick="generateReport('room-occupancy')">Room Occupancy</button>
+                                <button class="btn btn-outline" onclick="generateReport('room-usage')">Room Usage History</button>
+                                <button class="btn btn-outline" onclick="generateReport('room-maintenance')">Room Maintenance</button>
+                            </div>
+                        </div>
+                        <div class="report-category">
+                            <h3><i class="fas fa-users"></i> Guest Reports</h3>
+                            <div class="report-buttons">
+                                <button class="btn btn-outline" onclick="generateReport('guest-info')">Guest Information</button>
+                                <button class="btn btn-outline" onclick="generateReport('guest-checkin')">Check-in History</button>
+                                <button class="btn btn-outline" onclick="generateReport('guest-checkout')">Check-out History</button>
+                            </div>
+                        </div>
+                        <div class="report-category">
+                            <h3><i class="fas fa-money-bill-wave"></i> Financial Reports</h3>
+                            <div class="report-buttons">
+                                <button class="btn btn-outline" onclick="generateReport('daily-revenue')">Daily Revenue</button>
+                                <button class="btn btn-outline" onclick="generateReport('weekly-revenue')">Weekly Revenue</button>
+                                <button class="btn btn-outline" onclick="generateReport('monthly-revenue')">Monthly Revenue</button>
+                                <button class="btn btn-outline" onclick="generateReport('annual-revenue')">Annual Revenue</button>
+                                <button class="btn btn-outline" onclick="generateReport('payment-history')">Payment History</button>
+                                <button class="btn btn-outline" onclick="generateReport('outstanding-balances')">Outstanding Balances</button>
+                                <button class="btn btn-outline" onclick="generateReport('down-payments')">Down Payments</button>
+                                <button class="btn btn-outline" onclick="generateReport('refunds')">Refund Reports</button>
+                            </div>
+                        </div>
+                        <div class="report-category">
+                            <h3><i class="fas fa-chart-pie"></i> Departmental Sales</h3>
+                            <div class="report-buttons">
+                                <button class="btn btn-outline" onclick="generateReport('restaurant-sales')">Restaurant Sales</button>
+                                <button class="btn btn-outline" onclick="generateReport('bar-sales')">Bar Sales</button>
+                                <button class="btn btn-outline" onclick="generateReport('souvenir-sales')">Souvenir Sales</button>
+                                <button class="btn btn-outline" onclick="generateReport('product-sales')">Product Sales Summary</button>
+                                <button class="btn btn-outline" onclick="generateReport('inventory-report')">Inventory Report</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card" id="report-preview" style="display: none;">
+                        <div class="report-header-actions">
+                            <h3 id="report-title">Report</h3>
+                            <div>
+                                <button class="btn btn-outline" onclick="exportReportCSV()"><i class="fas fa-file-csv"></i> Export CSV</button>
+                                <button class="btn btn-outline" onclick="exportReportPDF()"><i class="fas fa-file-pdf"></i> Export PDF</button>
+                                <button class="btn btn-primary" onclick="printReport()"><i class="fas fa-print"></i> Print</button>
+                            </div>
+                        </div>
+                        <div id="report-content"></div>
+                    </div>
+                </div>
+
+                <!-- Users Page -->
+                <div id="page-users" class="page-content">
+                    <div class="page-header">
+                        <h2>User Management</h2>
+                        <button class="btn btn-primary" onclick="openUserModal()">
+                            <i class="fas fa-plus"></i> Add User
+                        </button>
+                    </div>
+                    <div class="table-container">
+                        <table class="data-table" id="users-table">
+                            <thead>
+                                <tr>
+                                    <th>Name</th>
+                                    <th>Email</th>
+                                    <th>Phone</th>
+                                    <th>Role</th>
+                                    <th>Status</th>
+                                    <th>Last Login</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="users-tbody">
+                                <!-- Populated by JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Settings Page -->
+                <div id="page-settings" class="page-content">
+                    <div class="page-header">
+                        <h2>System Settings</h2>
+                    </div>
+                    <div class="settings-tabs">
+                        <div class="tab-buttons">
+                            <button class="tab-btn active" data-tab="resort">Resort Info</button>
+                            <button class="tab-btn" data-tab="rooms">Room Pricing</button>
+                            <button class="tab-btn" data-tab="bedding">Bedding Rates</button>
+                            <button class="tab-btn" data-tab="tax">Tax & Charges</button>
+                            <button class="tab-btn" data-tab="payments">Payment Methods</button>
+                            <button class="tab-btn" data-tab="notifications">Notifications</button>
+                        </div>
+                        <div class="tab-panels">
+                            <div class="tab-panel active" id="tab-resort">
+                                <form id="resort-settings-form" class="settings-form">
+                                    <div class="form-group">
+                                        <label>Resort Name</label>
+                                        <input type="text" id="setting-resort-name" name="resortName">
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Address</label>
+                                        <textarea id="setting-resort-address" name="resortAddress"></textarea>
+                                    </div>
+                                    <div class="form-row">
+                                        <div class="form-group">
+                                            <label>Phone</label>
+                                            <input type="tel" id="setting-resort-phone" name="resortPhone">
+                                        </div>
+                                        <div class="form-group">
+                                            <label>Email</label>
+                                            <input type="email" id="setting-resort-email" name="resortEmail">
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Logo URL</label>
+                                        <input type="text" id="setting-resort-logo" name="resortLogo">
+                                    </div>
+                                    <button type="submit" class="btn btn-primary">Save Settings</button>
+                                </form>
+                            </div>
+                            <div class="tab-panel" id="tab-rooms">
+                                <div class="table-container">
+                                    <table class="data-table" id="room-pricing-table">
+                                        <thead>
+                                            <tr>
+                                                <th>Category</th>
+                                                <th>Type</th>
+                                                <th>Base Rate</th>
+                                                <th>Actions</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="room-pricing-tbody">
+                                            <!-- Populated by JS -->
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                            <div class="tab-panel" id="tab-bedding">
+                                <form id="bedding-settings-form" class="settings-form">
+                                    <div class="form-row">
+                                        <div class="form-group">
+                                            <label>Additional Bed Rate</label>
+                                            <input type="number" id="setting-bed-rate" name="bedRate" step="0.01">
+                                        </div>
+                                        <div class="form-group">
+                                            <label>Additional Mattress Rate</label>
+                                            <input type="number" id="setting-mattress-rate" name="mattressRate" step="0.01">
+                                        </div>
+                                    </div>
+                                    <button type="submit" class="btn btn-primary">Save Rates</button>
+                                </form>
+                            </div>
+                            <div class="tab-panel" id="tab-tax">
+                                <form id="tax-settings-form" class="settings-form">
+                                    <div class="form-row">
+                                        <div class="form-group">
+                                            <label>Tax Rate (%)</label>
+                                            <input type="number" id="setting-tax-rate" name="taxRate" step="0.01">
+                                        </div>
+                                        <div class="form-group">
+                                            <label>Service Charge (%)</label>
+                                            <input type="number" id="setting-service-charge" name="serviceCharge" step="0.01">
+                                        </div>
+                                    </div>
+                                    <button type="submit" class="btn btn-primary">Save Settings</button>
+                                </form>
+                            </div>
+                            <div class="tab-panel" id="tab-payments">
+                                <div class="tab-toolbar">
+                                    <p class="form-hint">Choose which payment options appear at the front desk and checkout.</p>
+                                    <button type="button" class="btn btn-primary btn-sm" onclick="addPaymentMethod()"><i class="fas fa-plus"></i> Add payment method</button>
+                                </div>
+                                <div class="table-container">
+                                    <table class="data-table" id="payment-methods-table">
+                                        <thead>
+                                            <tr>
+                                                <th>Method</th>
+                                                <th>Enabled</th>
+                                                <th>Details</th>
+                                                <th>Actions</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="payment-methods-tbody">
+                                            <!-- Populated by JS -->
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                            <div class="tab-panel" id="tab-notifications">
+                                <form id="notification-settings-form" class="settings-form">
+                                    <div class="form-group">
+                                        <label class="checkbox-wrapper">
+                                            <input type="checkbox" id="setting-notify-reservations"> Upcoming Reservations
+                                        </label>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="checkbox-wrapper">
+                                            <input type="checkbox" id="setting-notify-checkouts"> Upcoming Check-outs
+                                        </label>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="checkbox-wrapper">
+                                            <input type="checkbox" id="setting-notify-inventory"> Low Inventory Alerts
+                                        </label>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="checkbox-wrapper">
+                                            <input type="checkbox" id="setting-notify-unpaid"> Unpaid Balances
+                                        </label>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="checkbox-wrapper">
+                                            <input type="checkbox" id="setting-notify-pending"> Pending Reservations
+                                        </label>
+                                    </div>
+                                    <button type="submit" class="btn btn-primary">Save Settings</button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card danger-zone">
+                        <div>
+                            <h3><i class="fas fa-rotate-left"></i> Reset data</h3>
+                            <p>Delete all guests, reservations, payments and sales, and restore the default rooms, menus and settings. Staff accounts are kept.</p>
+                        </div>
+                        <div class="danger-zone-actions">
+                            <button type="button" class="btn btn-outline" onclick="exportAllData()"><i class="fas fa-download"></i> Backup data</button>
+                            <button type="button" class="btn btn-danger" onclick="resetData()"><i class="fas fa-triangle-exclamation"></i> Reset data</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Online services (normal users) -->
+                <div id="page-my-reservations" class="page-content"></div>
+                <div id="page-shop-restaurant" class="page-content"></div>
+                <div id="page-shop-bar" class="page-content"></div>
+                <div id="page-shop-souvenir" class="page-content"></div>
+                <div id="page-my-orders" class="page-content"></div>
+
+                <!-- Guest Portal Page -->
+                <div id="page-guest-portal" class="page-content">
+                    <div class="page-header">
+                        <h2>Guest Portal</h2>
+                    </div>
+                    <div class="guest-portal-layout">
+                        <div class="guest-search-card card">
+                            <h3>Guest Lookup</h3>
+                            <div class="form-group">
+                                <label>Room Number or Reference</label>
+                                <div class="input-with-icon">
+                                    <i class="fas fa-search"></i>
+                                    <input type="text" id="guest-portal-search" placeholder="Enter room # or reference" onkeypress="if(event.key==='Enter') loadGuestPortal()">
+                                </div>
+                            </div>
+                            <button class="btn btn-primary btn-full" onclick="loadGuestPortal()">View Account</button>
+                        </div>
+                        <div class="card empty-panel" id="guest-portal-empty">
+                            <div class="empty-state">
+                                <i class="fas fa-folder-open empty-state-icon"></i>
+                                <h3 class="empty-state-title">Look up a room account</h3>
+                                <p class="empty-state-message">Enter a room number or reservation reference to view the folio, charges and outstanding balance.</p>
+                            </div>
+                        </div>
+                        <div class="card" id="guest-portal-account" style="display: none;">
+                            <div class="guest-account-header">
+                                <h3>Room Account - <span id="gp-room-number"></span></h3>
+                                <span class="status-badge" id="gp-room-status"></span>
+                            </div>
+                            <div class="guest-info" id="gp-guest-info"></div>
+                            <div class="folio-section">
+                                <h4>Room Folio</h4>
+                                <div class="table-container">
+                                    <table class="data-table">
+                                        <thead>
+                                            <tr>
+                                                <th>Date</th>
+                                                <th>Description</th>
+                                                <th>Charges</th>
+                                                <th>Payments</th>
+                                                <th>Balance</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="gp-folio-tbody"></tbody>
+                                    </table>
+                                </div>
+                                <div class="folio-summary">
+                                    <div class="summary-row total">
+                                        <span>Outstanding Balance</span>
+                                        <span id="gp-outstanding">₱0.00</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="guest-actions">
+                                <button class="btn btn-primary" onclick="openGuestPaymentModal()">Make Payment</button>
+                                <button class="btn btn-outline" onclick="printGuestStatement()">Print Statement</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- Modals -->
+    <div id="modals-container"></div>
+
+    <!-- Toast Container -->
+    <div id="toast-container" class="toast-container" role="status" aria-live="polite" aria-atomic="false"></div>
+
+    <!-- Notifications Dropdown -->
+    <div id="notifications-dropdown" class="notifications-dropdown" role="dialog" aria-label="Notifications">
+        <div class="notifications-header">
+            <h3>Notifications</h3>
+            <button class="btn btn-sm btn-outline" onclick="markAllNotificationsRead()">Mark all read</button>
+        </div>
+        <div class="notifications-list" id="notifications-list">
+            <!-- Populated by JS -->
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/data.js?v=9" defer></script>
+    <script src="js/auth.js?v=9" defer></script>
+    <script src="js/ui.js?v=9" defer></script>
+    <!-- main.js holds shared shell logic. It loads before the feature modules so their
+         page handlers (initRooms, loadReservations, ...) take precedence. -->
+    <script src="js/main.js?v=9" defer></script>
+    <script src="js/dashboard.js?v=9" defer></script>
+    <script src="js/rooms.js?v=9" defer></script>
+    <script src="js/reservations.js?v=9" defer></script>
+    <script src="js/checkin.js?v=9" defer></script>
+    <script src="js/checkout.js?v=9" defer></script>
+    <script src="js/guests.js?v=9" defer></script>
+    <script src="js/payments.js?v=9" defer></script>
+    <script src="js/restaurant.js?v=9" defer></script>
+    <script src="js/bar.js?v=9" defer></script>
+    <script src="js/souvenir.js?v=9" defer></script>
+    <script src="js/inventory.js?v=9" defer></script>
+    <script src="js/housekeeping.js?v=9" defer></script>
+    <script src="js/reports.js?v=9" defer></script>
+    <script src="js/users.js?v=9" defer></script>
+    <script src="js/settings.js?v=9" defer></script>
+    <script src="js/guest-portal.js?v=9" defer></script>
+    <script src="js/customer.js?v=9" defer></script>
+    <script src="js/landing.js?v=9" defer></script>
+</body>
+</html>

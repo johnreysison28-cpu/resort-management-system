@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200">
+  <defs>
+    <linearGradient id="skyGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#4facfe;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#00f2fe;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="sandGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#f5e6c8;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#e8d4b9;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="waterGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#00c6fb;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#005bea;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="palmGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#2d9b7a;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#155544;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+
+  <!-- Sky -->
+  <rect width="200" height="200" fill="url(#skyGradient)"/>
+
+  <!-- Sun -->
+  <circle cx="160" cy="40" r="25" fill="#ffd700" opacity="0.9"/>
+  <circle cx="160" cy="40" r="18" fill="#fff8dc" opacity="0.6"/>
+
+  <!-- Ocean -->
+  <path d="M0,120 Q100,110 200,120 L200,200 L0,200 Z" fill="url(#waterGradient)"/>
+  <path d="M0,125 Q100,115 200,125 L200,200 L0,200 Z" fill="#00c6fb" opacity="0.3"/>
+
+  <!-- Beach/Sand -->
+  <ellipse cx="100" cy="180" rx="120" ry="40" fill="url(#sandGradient)"/>
+  <ellipse cx="100" cy="175" rx="110" ry="30" fill="#f5e6c8" opacity="0.8"/>
+
+  <!-- Palm Tree Trunk -->
+  <path d="M70,110 Q65,80 75,50 Q80,45 85,50 Q95,80 90,110 Z" fill="#8b6914"/>
+  <path d="M75,105 Q72,75 80,50 Q83,48 88,50 Q93,75 88,105 Z" fill="#a0782a" opacity="0.6"/>
+
+  <!-- Palm Leaves -->
+  <g fill="url(#palmGradient)">
+    <path d="M75,50 Q60,30 45,40 Q50,55 70,55 Q70,45 75,50"/>
+    <path d="M75,50 Q90,30 105,40 Q100,55 80,55 Q80,45 75,50"/>
+    <path d="M75,50 Q65,20 55,35 Q65,50 75,50 Q75,35 75,50"/>
+    <path d="M75,50 Q85,20 95,35 Q85,50 75,50 Q75,35 75,50"/>
+    <path d="M75,50 Q70,10 75,25 Q80,10 85,25 Q80,20 75,50"/>
+    <path d="M75,50 Q70,15 65,30 Q75,40 75,50 Q80,40 85,30 Q80,15 75,50"/>
+  </g>
+
+  <!-- Beach Umbrella -->
+  <g transform="translate(140,130)">
+    <path d="M0,0 L-25,25 L25,25 Z" fill="#e74c3c"/>
+    <path d="M-20,25 L-25,40" stroke="#8b6914" stroke-width="3" fill="none" stroke-linecap="round"/>
+    <path d="M0,25 L0,40" stroke="#8b6914" stroke-width="3" fill="none" stroke-linecap="round"/>
+    <path d="M20,25 L25,40" stroke="#8b6914" stroke-width="3" fill="none" stroke-linecap="round"/>
+  </g>
+
+  <!-- Coconut -->
+  <circle cx="50" cy="165" r="8" fill="#3d2914"/>
+  <circle cx="58" cy="170" r="7" fill="#3d2914"/>
+
+  <!-- Text -->
+  <text x="100" y="190" font-family="Georgia, serif" font-size="18" font-weight="bold" fill="#1e6f5c" text-anchor="middle">PARADISE</text>
+  <text x="100" y="210" font-family="Georgia, serif" font-size="12" fill="#2d9b7a" text-anchor="middle">RESORT & SPA</text>
+</svg>

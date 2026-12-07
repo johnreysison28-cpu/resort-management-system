@@ -1,0 +1,120 @@
+{
+  "settings": {
+    "resortName": "Bakasyunan Resort & Spa",
+    "resortAddress": "",
+    "resortPhone": "",
+    "resortEmail": "",
+    "resortLogo": "assets/logo.svg",
+    "bedRate": 500,
+    "mattressRate": 350,
+    "taxRate": 12,
+    "serviceCharge": 10,
+    "paymentMethods": [
+      {
+        "id": "cash",
+        "name": "Cash",
+        "enabled": true,
+        "details": "Cashier drawer"
+      },
+      {
+        "id": "gcash",
+        "name": "GCash",
+        "enabled": true,
+        "details": ""
+      },
+      {
+        "id": "maya",
+        "name": "Maya",
+        "enabled": true,
+        "details": ""
+      },
+      {
+        "id": "bank",
+        "name": "Bank Transfer",
+        "enabled": true,
+        "details": ""
+      },
+      {
+        "id": "other",
+        "name": "Other Payment",
+        "enabled": true,
+        "details": ""
+      }
+    ],
+    "notifications": {
+      "reservations": true,
+      "checkouts": true,
+      "inventory": true,
+      "unpaid": true,
+      "pending": true
+    }
+  },
+  "users": [],
+  "rooms": [],
+  "guests": [],
+  "reservations": [],
+  "checkins": [],
+  "roomAccounts": {},
+  "payments": [],
+  "foodItems": [],
+  "beverages": [],
+  "souvenirs": [],
+  "restaurantOrders": [],
+  "barOrders": [],
+  "souvenirOrders": [],
+  "inventory": [
+    {
+      "id": "INV-001",
+      "name": "Sinigang Ingredients (Shrimp/Veggies)",
+      "department": "restaurant",
+      "category": "Seafood & Produce",
+      "stock": 15,
+      "minStock": 5,
+      "unitCost": 280,
+      "status": "ok"
+    },
+    {
+      "id": "INV-002",
+      "name": "Chicken Breast",
+      "department": "restaurant",
+      "category": "Meat",
+      "stock": 25,
+      "minStock": 8,
+      "unitCost": 220,
+      "status": "ok"
+    },
+    {
+      "id": "INV-003",
+      "name": "San Miguel Pale Pilsen (Case)",
+      "department": "bar",
+      "category": "Beer",
+      "stock": 5,
+      "minStock": 2,
+      "unitCost": 1200,
+      "status": "ok"
+    },
+    {
+      "id": "INV-004",
+      "name": "Red Horse Beer (Case)",
+      "department": "bar",
+      "category": "Beer",
+      "stock": 4,
+      "minStock": 2,
+      "unitCost": 1300,
+      "status": "ok"
+    },
+    {
+      "id": "INV-005",
+      "name": "Resort Beach Towel",
+      "department": "souvenir",
+      "category": "Apparel",
+      "stock": 45,
+      "minStock": 10,
+      "unitCost": 400,
+      "status": "ok"
+    }
+  ],
+  "housekeeping": [],
+  "notifications": [],
+  "activityLogs": []
+}

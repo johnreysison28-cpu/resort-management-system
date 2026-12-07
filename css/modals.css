@@ -1,0 +1,536 @@
+/* ========================================
+   MODALS CSS - Modal Styles
+   ======================================== */
+
+/* Modal Overlay */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    padding: var(--space-4);
+    opacity: 0;
+    visibility: hidden;
+    transition: var(--transition-normal);
+    overflow-y: auto;
+}
+
+.modal-overlay.show {
+    opacity: 1;
+    visibility: visible;
+}
+
+.modal-overlay.hide {
+    opacity: 0;
+    visibility: hidden;
+}
+
+/* Modal Base */
+.modal {
+    background: var(--white);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-xl);
+    max-width: 900px;
+    width: 100%;
+    max-height: 90vh;
+    display: flex;
+    flex-direction: column;
+    transform: scale(0.95) translateY(20px);
+    transition: var(--transition-normal);
+}
+
+.modal-overlay.show .modal {
+    transform: scale(1) translateY(0);
+}
+
+/* Modal Sizes */
+.modal-sm {
+    max-width: 500px;
+}
+
+.modal-lg {
+    max-width: 1100px;
+}
+
+.modal-xl {
+    max-width: 1400px;
+}
+
+.modal-full {
+    max-width: 100%;
+    margin: var(--space-4);
+    max-height: calc(100vh - var(--space-8));
+}
+
+/* Modal Header */
+.modal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: var(--space-4) var(--space-6);
+    border-bottom: 1px solid var(--gray-200);
+    flex-shrink: 0;
+}
+
+.modal-header h3 {
+    font-size: 1.125rem;
+    font-weight: 600;
+    color: var(--gray-900);
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+}
+
+.modal-header h3 i {
+    color: var(--primary);
+}
+
+.modal-close {
+    background: none;
+    border: none;
+    color: var(--gray-400);
+    font-size: 1.25rem;
+    cursor: pointer;
+    padding: var(--space-1);
+    border-radius: var(--radius-sm);
+    transition: var(--transition-fast);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+}
+
+.modal-close:hover {
+    background: var(--gray-100);
+    color: var(--gray-700);
+}
+
+/* Modal Body */
+.modal-body {
+    flex: 1;
+    overflow-y: auto;
+    padding: var(--space-6);
+}
+
+/* Modal Footer */
+.modal-footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: var(--space-3);
+    padding: var(--space-4) var(--space-6);
+    border-top: 1px solid var(--gray-200);
+    background: var(--gray-50);
+    flex-shrink: 0;
+    border-bottom-left-radius: var(--radius-lg);
+    border-bottom-right-radius: var(--radius-lg);
+}
+
+.modal-footer-center {
+    justify-content: center;
+}
+
+/* Modal Tabs */
+.modal-tabs {
+    display: flex;
+    border-bottom: 1px solid var(--gray-200);
+    margin-bottom: var(--space-4);
+    overflow-x: auto;
+}
+
+.modal-tab {
+    padding: var(--space-3) var(--space-4);
+    background: none;
+    border: none;
+    border-bottom: 3px solid transparent;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--gray-500);
+    cursor: pointer;
+    transition: var(--transition-fast);
+    white-space: nowrap;
+    margin-bottom: -1px;
+}
+
+.modal-tab:hover {
+    color: var(--gray-700);
+    background: var(--gray-50);
+}
+
+.modal-tab.active {
+    color: var(--primary);
+    border-bottom-color: var(--primary);
+}
+
+.modal-tab-panel {
+    display: none;
+    animation: fadeIn 0.3s ease;
+}
+
+.modal-tab-panel.active {
+    display: block;
+}
+
+/* Modal with Steps */
+.modal-steps {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: var(--space-6);
+    padding-bottom: var(--space-4);
+    border-bottom: 1px solid var(--gray-200);
+}
+
+.modal-step {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-2);
+    flex: 1;
+    position: relative;
+}
+
+.modal-step:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    top: 16px;
+    left: 50%;
+    right: -50%;
+    height: 2px;
+    background: var(--gray-200);
+    z-index: 1;
+}
+
+.modal-step-circle {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: var(--gray-200);
+    border: 3px solid var(--white);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 600;
+    color: var(--gray-500);
+    transition: var(--transition-normal);
+    z-index: 2;
+    position: relative;
+}
+
+.modal-step.active .modal-step-circle {
+    background: var(--primary);
+    color: var(--white);
+}
+
+.modal-step.completed .modal-step-circle {
+    background: var(--success);
+    color: var(--white);
+}
+
+.modal-step.completed .modal-step-circle::before {
+    content: '\f00c';
+    font-family: 'Font Awesome 6 Free';
+    font-weight: 900;
+}
+
+.modal-step-label {
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: var(--gray-500);
+    text-align: center;
+    z-index: 2;
+    position: relative;
+}
+
+.modal-step.active .modal-step-label {
+    color: var(--primary);
+    font-weight: 600;
+}
+
+/* Confirmation Dialog */
+.confirm-dialog {
+    max-width: 450px;
+}
+
+.confirm-dialog-icon {
+    width: 64px;
+    height: 64px;
+    border-radius: var(--radius-full);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    margin: 0 auto var(--space-4);
+}
+
+.confirm-dialog-icon.warning {
+    background: var(--warning-bg);
+    color: var(--warning);
+}
+
+.confirm-dialog-icon.danger {
+    background: var(--danger-bg);
+    color: var(--danger);
+}
+
+.confirm-dialog-icon.info {
+    background: var(--info-bg);
+    color: var(--info);
+}
+
+.confirm-dialog-icon.success {
+    background: var(--success-bg);
+    color: var(--success);
+}
+
+.confirm-dialog-title {
+    font-size: 1.125rem;
+    font-weight: 600;
+    color: var(--gray-900);
+    text-align: center;
+    margin-bottom: var(--space-2);
+}
+
+.confirm-dialog-message {
+    font-size: 0.9375rem;
+    color: var(--gray-600);
+    text-align: center;
+    margin-bottom: var(--space-6);
+    line-height: 1.6;
+}
+
+.confirm-dialog-actions {
+    display: flex;
+    gap: var(--space-3);
+    justify-content: center;
+}
+
+.confirm-dialog-actions .btn {
+    min-width: 100px;
+}
+
+/* Loading Modal */
+.loading-modal {
+    max-width: 300px;
+    text-align: center;
+}
+
+.loading-spinner {
+    width: 48px;
+    height: 48px;
+    border: 4px solid var(--gray-200);
+    border-top-color: var(--primary);
+    border-radius: 50%;
+    margin: 0 auto var(--space-4);
+    animation: spin 1s linear infinite;
+}
+
+.loading-message {
+    font-size: 0.9375rem;
+    color: var(--gray-600);
+}
+
+/* Image Preview Modal */
+.image-preview-modal {
+    max-width: 90vw;
+    max-height: 90vh;
+    padding: 0;
+    background: transparent;
+    box-shadow: none;
+}
+
+.image-preview-modal .modal-close {
+    position: absolute;
+    top: -50px;
+    right: 0;
+    width: 44px;
+    height: 44px;
+    background: rgba(0, 0, 0, 0.5);
+    color: var(--white);
+    border-radius: var(--radius-full);
+}
+
+.image-preview-modal .modal-close:hover {
+    background: rgba(0, 0, 0, 0.7);
+}
+
+.image-preview-content {
+    max-width: 100%;
+    max-height: 80vh;
+    object-fit: contain;
+}
+
+/* Video Modal */
+.video-modal {
+    max-width: 800px;
+}
+
+.video-modal video {
+    width: 100%;
+    border-radius: var(--radius-md);
+}
+
+/* Form Modal Specific */
+.modal-form .form-grid {
+    gap: var(--space-4);
+}
+
+.modal-form .data-entry-section {
+    margin-bottom: var(--space-5);
+}
+
+.modal-form .data-entry-section:last-child {
+    margin-bottom: 0;
+}
+
+/* Side Panel Modal (for mobile) */
+@media (max-width: 640px) {
+    .modal-overlay {
+        align-items: flex-end;
+        padding: 0;
+    }
+
+    .modal-bottom-sheet {
+        max-width: 100%;
+        max-height: 85vh;
+        border-radius: var(--radius-xl) var(--radius-xl) 0 0;
+        transform: translateY(100%);
+    }
+
+    .modal-overlay.show .modal-bottom-sheet {
+        transform: translateY(0);
+    }
+
+    .modal-bottom-sheet .modal-header {
+        border-bottom: 1px solid var(--gray-200);
+    }
+
+    .modal-bottom-sheet .modal-body {
+        max-height: calc(85vh - 72px);
+    }
+
+    .modal-bottom-sheet .modal-footer {
+        position: sticky;
+        bottom: 0;
+        border-radius: 0;
+        padding-bottom: calc(var(--space-6) + env(safe-area-inset-bottom));
+    }
+}
+
+/* Modal Animation Variants */
+.modal-overlay.fade-in .modal {
+    animation: fadeInUp 0.3s ease;
+}
+
+.modal-overlay.zoom-in .modal {
+    animation: zoomIn 0.3s ease;
+}
+
+.modal-overlay.slide-down .modal {
+    animation: slideDown 0.3s ease;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes zoomIn {
+    from {
+        opacity: 0;
+        transform: scale(0.9);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Modal Stack (multiple modals) */
+.modal-overlay + .modal-overlay {
+    z-index: 1010;
+}
+
+.modal-overlay + .modal-overlay .modal {
+    box-shadow: var(--shadow-xl), 0 0 0 1px rgba(0, 0, 0, 0.1);
+}
+
+/* Print Styles */
+@media print {
+    .modal-overlay {
+        position: static !important;
+        background: transparent !important;
+        opacity: 1 !important;
+        visibility: visible !important;
+        padding: 0 !important;
+        display: block !important;
+    }
+
+    .modal {
+        box-shadow: none !important;
+        border: 1px solid var(--gray-300) !important;
+        max-width: none !important;
+        max-height: none !important;
+        transform: none !important;
+        page-break-inside: avoid;
+    }
+
+    .modal-header,
+    .modal-footer,
+    .modal-close {
+        display: none !important;
+    }
+
+    .modal-body {
+        padding: 0 !important;
+        overflow: visible !important;
+    }
+}
+
+/* Accessibility */
+.modal-overlay:focus-visible {
+    outline: none;
+}
+
+.modal:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: -2px;
+}
+
+/* Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+    .modal-overlay,
+    .modal,
+    .modal-tab-panel,
+    .confirm-dialog-icon,
+    .loading-spinner {
+        animation: none !important;
+        transition: none !important;
+    }
+
+    .modal-overlay.show .modal {
+        transform: scale(1) translateY(0);
+    }
+}

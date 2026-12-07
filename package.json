@@ -1,0 +1,19 @@
+{
+  "name": "bakasyunan-resort-management-system",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Bakasyunan Resort management system. Node.js backend with JSON file storage or MySQL.",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js",
+    "check": "node scripts/check.js",
+    "db:migrate": "node scripts/migrate-json-to-mysql.js",
+    "db:test": "node scripts/test-mysql-roundtrip.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "mysql2": "^3.11.0"
+  }
+}

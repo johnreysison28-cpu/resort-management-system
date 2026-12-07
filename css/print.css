@@ -1,0 +1,611 @@
+/* ========================================
+   PRINT CSS - Print Styles for Receipts & Reports
+   ======================================== */
+
+@media print {
+    /* Hide UI elements */
+    .sidebar,
+    .top-bar,
+    .page-header,
+    .filters-bar,
+    .header-actions,
+    .btn,
+    .action-btn,
+    .modal-overlay,
+    .toast-container,
+    .notifications-dropdown,
+    .user-menu,
+    .search-box,
+    .chart-header select,
+    .date-range-selector,
+    .report-header-actions .btn,
+    .guest-actions,
+    .footer,
+    .pagination,
+    .table-pagination,
+    .action-buttons {
+        display: none !important;
+    }
+
+    /* Reset layout */
+    .main-content {
+        margin-left: 0 !important;
+        padding: 0 !important;
+    }
+
+    .page-content {
+        display: block !important;
+    }
+
+    body {
+        background: white !important;
+        font-size: 12px;
+    }
+
+    /* Cards */
+    .card,
+    .stat-card,
+    .chart-card,
+    .table-container {
+        box-shadow: none !important;
+        border: 1px solid var(--gray-300) !important;
+        break-inside: avoid;
+        page-break-inside: avoid;
+        background: white !important;
+    }
+
+    .data-table {
+        font-size: 10px;
+    }
+
+    .data-table th,
+    .data-table td {
+        padding: 4px 6px !important;
+        border-color: var(--gray-300) !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+
+    .data-table th {
+        background: var(--gray-50) !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+
+    /* Status badges */
+    .status-badge {
+        border: 1px solid currentColor !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+
+    /* Colors */
+    .text-primary { color: var(--primary) !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .text-success { color: var(--success) !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .text-warning { color: var(--warning) !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .text-danger { color: var(--danger) !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .text-info { color: var(--info) !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+
+    .bg-primary { background: var(--primary) !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .bg-success { background: var(--success) !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .bg-warning { background: var(--warning) !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .bg-danger { background: var(--danger) !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .bg-info { background: var(--info) !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+
+    /* Charts - hide canvas, show data table alternative */
+    canvas {
+        display: none !important;
+    }
+
+    .chart-container::after {
+        content: "[Chart - view on screen]";
+        display: block;
+        text-align: center;
+        padding: 20px;
+        color: var(--gray-500);
+        font-style: italic;
+    }
+
+    /* Reports */
+    .report-preview {
+        display: block !important;
+    }
+
+    .report-header-actions {
+        display: none !important;
+    }
+
+    .report-content {
+        padding: 0 !important;
+    }
+
+    /* Receipts */
+    .receipt,
+    .billing-statement {
+        max-width: none !important;
+        padding: 0 !important;
+        font-family: 'Courier New', monospace;
+        font-size: 11px;
+    }
+
+    .no-print {
+        display: none !important;
+    }
+
+    /* Page breaks */
+    .page-break-before {
+        page-break-before: always;
+    }
+
+    .page-break-after {
+        page-break-after: always;
+    }
+
+    .page-break-avoid {
+        page-break-inside: avoid;
+    }
+
+    /* Tables */
+    table {
+        page-break-inside: auto;
+    }
+
+    tr {
+        page-break-inside: avoid;
+        page-break-after: auto;
+    }
+
+    thead {
+        display: table-header-group;
+    }
+
+    tfoot {
+        display: table-footer-group;
+    }
+
+    /* Margins */
+    @page {
+        margin: 15mm;
+        size: auto;
+    }
+
+    @page :first {
+        margin-top: 20mm;
+    }
+
+    @page :left {
+        margin-left: 20mm;
+        margin-right: 15mm;
+    }
+
+    @page :right {
+        margin-left: 15mm;
+        margin-right: 20mm;
+    }
+}
+
+/* Thermal Printer Receipt (80mm) */
+@media print {
+    .receipt-thermal {
+        width: 280px;
+        padding: 15px;
+        font-family: 'Courier New', monospace;
+        font-size: 11px;
+        line-height: 1.5;
+        margin: 0 auto;
+    }
+
+    .receipt-thermal .center { text-align: center; }
+    .receipt-thermal .right { text-align: right; }
+    .receipt-thermal .bold { font-weight: bold; }
+    .receipt-thermal .large { font-size: 13px; }
+    .receipt-thermal .small { font-size: 10px; }
+
+    .receipt-thermal hr {
+        border: none;
+        border-top: 1px dashed #000;
+        margin: 10px 0;
+    }
+
+    .receipt-thermal .divider {
+        border-top: 1px solid #000;
+        margin: 10px 0;
+    }
+
+    .receipt-thermal .item-row {
+        display: flex;
+        justify-content: space-between;
+        margin: 4px 0;
+        font-size: 11px;
+    }
+
+    .receipt-thermal .item-row .name { flex: 1; }
+    .receipt-thermal .item-row .qty { margin: 0 10px; white-space: nowrap; }
+    .receipt-thermal .item-row .price { white-space: nowrap; font-weight: bold; }
+
+    .receipt-thermal .total-row {
+        display: flex;
+        justify-content: space-between;
+        font-weight: bold;
+        border-top: 1px dashed #000;
+        padding-top: 5px;
+        margin-top: 5px;
+    }
+}
+
+/* A4 Report Layout */
+@media print {
+    .report-a4 {
+        max-width: 210mm;
+        margin: 0 auto;
+        padding: 20mm;
+        font-family: 'Inter', -apple-system, sans-serif;
+        font-size: 11px;
+        line-height: 1.5;
+    }
+
+    .report-a4 .header {
+        text-align: center;
+        margin-bottom: 20px;
+        border-bottom: 2px solid var(--primary);
+        padding-bottom: 15px;
+    }
+
+    .report-a4 .header h1 {
+        font-size: 18px;
+        color: var(--primary);
+        margin: 0 0 5px;
+    }
+
+    .report-a4 .header p {
+        margin: 3px 0;
+        font-size: 10px;
+        color: var(--gray-600);
+    }
+
+    .report-a4 .report-title {
+        font-size: 14px;
+        font-weight: 600;
+        color: var(--gray-800);
+        margin: 15px 0 10px;
+    }
+
+    .report-a4 .summary-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 10px;
+        margin-bottom: 20px;
+    }
+
+    .report-a4 .summary-card {
+        padding: 10px;
+        border: 1px solid var(--gray-300);
+        border-radius: 4px;
+        text-align: center;
+    }
+
+    .report-a4 .summary-card .value {
+        font-size: 16px;
+        font-weight: 700;
+        color: var(--primary);
+    }
+
+    .report-a4 .summary-card .label {
+        font-size: 9px;
+        color: var(--gray-500);
+        text-transform: uppercase;
+    }
+
+    .report-a4 table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 15px 0;
+        font-size: 10px;
+    }
+
+    .report-a4 th,
+    .report-a4 td {
+        padding: 6px 8px;
+        border: 1px solid var(--gray-300);
+        text-align: left;
+    }
+
+    .report-a4 th {
+        background: var(--gray-100);
+        font-weight: 600;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+
+    .report-a4 .text-right { text-align: right; }
+    .report-a4 .text-center { text-align: center; }
+
+    .report-a4 .divider {
+        border-top: 2px solid var(--primary);
+        margin: 15px 0;
+    }
+
+    .report-a4 .thin-divider {
+        border-top: 1px dashed var(--gray-300);
+        margin: 8px 0;
+    }
+
+    .report-a4 .footer {
+        text-align: center;
+        margin-top: 30px;
+        padding-top: 15px;
+        border-top: 1px solid var(--gray-300);
+        font-size: 9px;
+        color: var(--gray-500);
+    }
+}
+
+/* Landscape Report */
+@media print {
+    .report-landscape {
+        @page {
+            size: landscape;
+            margin: 10mm;
+        }
+    }
+}
+
+/* Receipt Specific Styles */
+@media print {
+    .receipt-print {
+        font-family: 'Courier New', monospace;
+        font-size: 11px;
+        line-height: 1.6;
+        max-width: 300px;
+        margin: 0 auto;
+    }
+
+    .receipt-print .logo {
+        font-size: 18px;
+        font-weight: bold;
+        text-align: center;
+        margin-bottom: 5px;
+    }
+
+    .receipt-print .company-name {
+        font-size: 14px;
+        font-weight: bold;
+        text-align: center;
+        margin-bottom: 3px;
+    }
+
+    .receipt-print .address {
+        font-size: 10px;
+        text-align: center;
+        margin-bottom: 2px;
+    }
+
+    .receipt-print .contact {
+        font-size: 10px;
+        text-align: center;
+        margin-bottom: 10px;
+    }
+
+    .receipt-print .title {
+        font-size: 12px;
+        font-weight: bold;
+        text-align: center;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        margin-bottom: 8px;
+    }
+
+    .receipt-print .divider {
+        border-top: 2px solid #000;
+        margin: 10px 0;
+    }
+
+    .receipt-print .thin-divider {
+        border-top: 1px dashed #000;
+        margin: 6px 0;
+    }
+
+    .receipt-print .info-row {
+        display: flex;
+        justify-content: space-between;
+        margin: 4px 0;
+        font-size: 11px;
+    }
+
+    .receipt-print .info-row .label { color: var(--gray-600); }
+    .receipt-print .info-row .value { font-weight: 500; text-align: right; }
+
+    .receipt-print .items {
+        margin: 10px 0;
+    }
+
+    .receipt-print .item {
+        display: flex;
+        justify-content: space-between;
+        margin: 4px 0;
+        padding-bottom: 4px;
+        border-bottom: 1px dotted var(--gray-300);
+    }
+
+    .receipt-print .item:last-child {
+        border-bottom: none;
+    }
+
+    .receipt-print .item-name {
+        flex: 1;
+        padding-right: 10px;
+    }
+
+    .receipt-print .item-qty-price {
+        white-space: nowrap;
+        margin-left: 10px;
+    }
+
+    .receipt-print .item-total {
+        white-space: nowrap;
+        font-weight: bold;
+        margin-left: 10px;
+    }
+
+    .receipt-print .totals {
+        margin-top: 10px;
+    }
+
+    .receipt-print .total-row {
+        display: flex;
+        justify-content: space-between;
+        margin: 4px 0;
+    }
+
+    .receipt-print .total-row.grand-total {
+        font-weight: bold;
+        font-size: 13px;
+        border-top: 2px solid #000;
+        border-bottom: 1px solid #000;
+        padding: 8px 0;
+        margin-top: 8px;
+    }
+
+    .receipt-print .payment-info {
+        margin-top: 15px;
+        padding-top: 10px;
+        border-top: 1px dashed #000;
+    }
+
+    .receipt-print .payment-row {
+        display: flex;
+        justify-content: space-between;
+        margin: 4px 0;
+        font-size: 11px;
+    }
+
+    .receipt-print .footer {
+        margin-top: 20px;
+        padding-top: 10px;
+        border-top: 2px dashed #000;
+        text-align: center;
+        font-size: 10px;
+    }
+
+    .receipt-print .signature {
+        margin-top: 20px;
+        display: flex;
+        justify-content: space-between;
+    }
+
+    .receipt-print .signature-line {
+        border-top: 1px solid #000;
+        width: 45%;
+        text-align: center;
+        padding-top: 8px;
+        font-size: 10px;
+    }
+}
+
+/* Billing Statement */
+@media print {
+    .billing-statement-print {
+        font-family: 'Courier New', monospace;
+        font-size: 10px;
+        line-height: 1.5;
+        max-width: 500px;
+        margin: 0 auto;
+    }
+
+    .billing-statement-print .header {
+        text-align: center;
+        margin-bottom: 15px;
+    }
+
+    .billing-statement-print .header h1 {
+        font-size: 16px;
+        margin: 0;
+    }
+
+    .billing-statement-print .header p {
+        margin: 3px 0;
+        font-size: 10px;
+    }
+
+    .billing-statement-print .guest-info {
+        background: var(--gray-50);
+        padding: 10px;
+        margin-bottom: 15px;
+        border: 1px solid var(--gray-300);
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+
+    .billing-statement-print .guest-info .row {
+        display: flex;
+        justify-content: space-between;
+        margin: 3px 0;
+        font-size: 10px;
+    }
+
+    .billing-statement-print .charges-table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-bottom: 15px;
+        font-size: 10px;
+    }
+
+    .billing-statement-print .charges-table th,
+    .billing-statement-print .charges-table td {
+        border: 1px solid var(--gray-300);
+        padding: 6px 8px;
+        text-align: left;
+    }
+
+    .billing-statement-print .charges-table th {
+        background: var(--gray-100);
+        font-weight: bold;
+        text-transform: uppercase;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+
+    .billing-statement-print .charges-table .text-right {
+        text-align: right;
+    }
+
+    .billing-statement-print .charges-table .text-center {
+        text-align: center;
+    }
+
+    .billing-statement-print .summary {
+        width: 100%;
+        max-width: 200px;
+        margin-left: auto;
+        border-collapse: collapse;
+    }
+
+    .billing-statement-print .summary td {
+        border: 1px solid var(--gray-300);
+        padding: 6px 8px;
+    }
+
+    .billing-statement-print .summary .label {
+        font-weight: bold;
+        background: var(--gray-100);
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+
+    .billing-statement-print .summary .grand-total td {
+        font-weight: bold;
+        font-size: 11px;
+        background: var(--gray-100);
+        border-top: 2px solid #000;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+}
+
+/* Force print colors for specific elements */
+@media print {
+    * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+    }
+}

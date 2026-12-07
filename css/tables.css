@@ -1,0 +1,588 @@
+/* ========================================
+   TABLES CSS - Data Table Styles
+   ======================================== */
+
+/* Table Container */
+.table-container {
+    background: var(--white);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+    border: 1px solid var(--gray-200);
+    overflow: hidden;
+    overflow-x: auto;
+}
+
+/* Base Table Styles
+   Auto layout keeps every column wide enough for its content; the container
+   scrolls horizontally instead of cutting values off with an ellipsis. */
+.data-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.875rem;
+    table-layout: auto;
+}
+
+.data-table th,
+.data-table td {
+    padding: var(--space-3) var(--space-4);
+    text-align: left;
+    border-bottom: 1px solid var(--gray-100);
+    white-space: nowrap;
+    vertical-align: middle;
+}
+
+/* Long free-text columns (names, notes, descriptions) wrap instead of
+   stretching the whole table to an unreadable width. */
+.data-table td.cell-wrap,
+.data-table td[data-wrap="true"] {
+    white-space: normal;
+    min-width: 180px;
+    max-width: 320px;
+}
+
+.data-table th {
+    background: var(--gray-50);
+    font-weight: 600;
+    color: var(--gray-700);
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+.data-table thead th:first-child {
+    border-top-left-radius: var(--radius-lg);
+}
+
+.data-table thead th:last-child {
+    border-top-right-radius: var(--radius-lg);
+}
+
+.data-table tbody tr {
+    transition: var(--transition-fast);
+}
+
+.data-table tbody tr:hover {
+    background: var(--gray-50);
+}
+
+.data-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.data-table tbody tr:last-child td:first-child {
+    border-bottom-left-radius: var(--radius-lg);
+}
+
+.data-table tbody tr:last-child td:last-child {
+    border-bottom-right-radius: var(--radius-lg);
+}
+
+/* Table with Hover */
+.data-table-hover tbody tr:hover {
+    background: var(--primary-bg);
+}
+
+/* Table with Striped Rows */
+.data-table-striped tbody tr:nth-child(even) {
+    background: var(--gray-50);
+}
+
+/* Table Actions Column */
+.table-actions {
+    white-space: nowrap;
+    width: 1%;
+}
+
+.action-buttons {
+    display: flex;
+    align-items: center;
+    gap: var(--space-1);
+}
+
+.action-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border-radius: var(--radius-sm);
+    background: transparent;
+    border: 1px solid var(--gray-200);
+    color: var(--gray-500);
+    cursor: pointer;
+    transition: var(--transition-fast);
+}
+
+.action-btn:hover {
+    background: var(--gray-100);
+    border-color: var(--gray-300);
+    color: var(--gray-700);
+}
+
+.action-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.action-btn.view:hover {
+    background: var(--info-bg);
+    border-color: var(--info);
+    color: var(--info);
+}
+
+.action-btn.edit:hover {
+    background: var(--primary-bg);
+    border-color: var(--primary);
+    color: var(--primary);
+}
+
+.action-btn.delete:hover {
+    background: var(--danger-bg);
+    border-color: var(--danger);
+    color: var(--danger);
+}
+
+.action-btn.print:hover {
+    background: var(--secondary-bg);
+    border-color: var(--secondary);
+    color: var(--secondary);
+}
+
+.action-btn.small {
+    width: 28px;
+    height: 28px;
+    font-size: 0.8rem;
+}
+
+/* Status Badges in Tables */
+.data-table .status-badge {
+    white-space: nowrap;
+    font-size: 0.7rem;
+}
+
+/* Currency in Tables */
+.data-table .currency {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+    font-weight: 500;
+}
+
+/* Center Aligned */
+.data-table .text-center {
+    text-align: center;
+}
+
+/* Right Aligned */
+.data-table .text-right {
+    text-align: right;
+}
+
+/* Expandable Table Rows */
+.data-table .expandable-row {
+    cursor: pointer;
+}
+
+.data-table .expandable-row:hover {
+    background: var(--primary-bg);
+}
+
+.data-table .expandable-row .expand-icon {
+    display: inline-block;
+    transition: var(--transition-fast);
+    margin-right: var(--space-2);
+}
+
+.data-table .expandable-row.expanded .expand-icon {
+    transform: rotate(90deg);
+}
+
+.data-table .expanded-content {
+    display: none;
+}
+
+.data-table .expandable-row.expanded + .expanded-content {
+    display: table-row;
+}
+
+.data-table .expanded-content td {
+    padding: 0;
+    border: none;
+    background: var(--gray-50);
+}
+
+.data-table .expanded-content .expanded-inner {
+    padding: var(--space-4);
+}
+
+/* Table with Checkboxes */
+.data-table .checkbox-cell {
+    width: 40px;
+    text-align: center;
+}
+
+.data-table .checkbox-cell input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    accent-color: var(--primary);
+}
+
+/* Select All Checkbox */
+.data-table th .select-all {
+    width: 18px;
+    height: 18px;
+    accent-color: var(--primary);
+}
+
+/* Table Footer */
+.data-table tfoot th,
+.data-table tfoot td {
+    background: var(--gray-50);
+    font-weight: 600;
+    border-top: 2px solid var(--gray-200);
+    border-bottom: none;
+}
+
+/* Responsive Table */
+.table-responsive {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+.table-responsive .data-table {
+    min-width: 600px;
+}
+
+/* Mobile Card View for Tables */
+@media (max-width: 768px) {
+    .table-card-view .table-container {
+        border: none;
+        box-shadow: none;
+        background: transparent;
+    }
+
+    .table-card-view .data-table thead {
+        display: none;
+    }
+
+    .table-card-view .data-table,
+    .table-card-view .data-table tbody,
+    .table-card-view .data-table tr,
+    .table-card-view .data-table td {
+        display: block;
+        width: 100%;
+    }
+
+    .table-card-view .data-table tr {
+        background: var(--white);
+        border: 1px solid var(--gray-200);
+        border-radius: var(--radius-md);
+        margin-bottom: var(--space-3);
+        padding: var(--space-4);
+        box-shadow: var(--shadow-sm);
+    }
+
+    .table-card-view .data-table td {
+        padding: var(--space-2) 0;
+        border: none;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .table-card-view .data-table td::before {
+        content: attr(data-label);
+        font-weight: 600;
+        color: var(--gray-600);
+        font-size: 0.75rem;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+
+    .table-card-view .data-table td:last-child {
+        padding-top: var(--space-3);
+        border-top: 1px solid var(--gray-200);
+        margin-top: var(--space-2);
+    }
+}
+
+/* Table Loading State */
+.table-loading {
+    position: relative;
+}
+
+.table-loading::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 32px;
+    height: 32px;
+    margin: -16px 0 0 -16px;
+    border: 3px solid var(--gray-200);
+    border-top-color: var(--primary);
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    from { transform: translate(-50%, -50%) rotate(0deg); }
+    to { transform: translate(-50%, -50%) rotate(360deg); }
+}
+
+/* Table Empty State */
+.table-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: var(--space-12) var(--space-6);
+    text-align: center;
+    color: var(--gray-500);
+}
+
+.table-empty-icon {
+    font-size: 3rem;
+    color: var(--gray-300);
+    margin-bottom: var(--space-4);
+}
+
+.table-empty-title {
+    font-size: 1.125rem;
+    font-weight: 600;
+    color: var(--gray-700);
+    margin-bottom: var(--space-2);
+}
+
+.table-empty-message {
+    font-size: 0.9375rem;
+    max-width: 300px;
+    margin-bottom: var(--space-5);
+}
+
+/* Pagination */
+.table-pagination {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: var(--space-4);
+    border-top: 1px solid var(--gray-200);
+    background: var(--gray-50);
+    flex-wrap: wrap;
+    gap: var(--space-3);
+}
+
+.pagination-info {
+    font-size: 0.875rem;
+    color: var(--gray-600);
+}
+
+.pagination-controls {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+}
+
+.pagination-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border: 1px solid var(--gray-300);
+    border-radius: var(--radius-sm);
+    background: var(--white);
+    color: var(--gray-600);
+    cursor: pointer;
+    transition: var(--transition-fast);
+}
+
+.pagination-btn:hover:not(:disabled) {
+    background: var(--primary-bg);
+    border-color: var(--primary);
+    color: var(--primary);
+}
+
+.pagination-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.pagination-btn.active {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: var(--white);
+    font-weight: 600;
+}
+
+.pagination-pages {
+    display: flex;
+    gap: var(--space-1);
+}
+
+.pagination-page {
+    min-width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--gray-300);
+    border-radius: var(--radius-sm);
+    background: var(--white);
+    color: var(--gray-600);
+    cursor: pointer;
+    transition: var(--transition-fast);
+    font-size: 0.875rem;
+    font-weight: 500;
+}
+
+.pagination-page:hover {
+    background: var(--primary-bg);
+    border-color: var(--primary);
+    color: var(--primary);
+}
+
+.pagination-page.active {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: var(--white);
+}
+
+.pagination-page.ellipsis {
+    cursor: default;
+    background: transparent;
+    border-color: transparent;
+    color: var(--gray-400);
+}
+
+.pagination-page.ellipsis:hover {
+    background: transparent;
+    border-color: transparent;
+    color: var(--gray-400);
+}
+
+.pagination-size {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    font-size: 0.875rem;
+    color: var(--gray-600);
+}
+
+.pagination-size select {
+    padding: var(--space-2) var(--space-3);
+    border: 1px solid var(--gray-300);
+    border-radius: var(--radius-sm);
+    background: var(--white);
+    color: var(--gray-700);
+    font-size: 0.875rem;
+}
+
+/* Table Column Resizing */
+.data-table th {
+    position: relative;
+}
+
+.data-table th.resize-handle::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 6px;
+    height: 100%;
+    cursor: col-resize;
+    background: transparent;
+}
+
+.data-table th.resize-handle:hover::after {
+    background: var(--primary-bg);
+}
+
+/* Table Sort Indicators */
+.data-table th.sortable {
+    cursor: pointer;
+    user-select: none;
+}
+
+.data-table th.sortable:hover {
+    background: var(--gray-100);
+}
+
+.data-table th.sorted-asc::after {
+    content: '\f062';
+    font-family: 'Font Awesome 6 Free';
+    font-weight: 900;
+    margin-left: var(--space-2);
+    color: var(--primary);
+    font-size: 0.75rem;
+}
+
+.data-table th.sorted-desc::after {
+    content: '\f063';
+    font-family: 'Font Awesome 6 Free';
+    font-weight: 900;
+    margin-left: var(--space-2);
+    color: var(--primary);
+    font-size: 0.75rem;
+}
+
+/* Table Filter Row */
+.table-filter-row {
+    display: none;
+}
+
+.table-filter-row.visible {
+    display: table-row;
+}
+
+.table-filter-row input,
+.table-filter-row select {
+    width: 100%;
+    padding: var(--space-2) var(--space-3);
+    border: 1px solid var(--gray-300);
+    border-radius: var(--radius-sm);
+    font-size: 0.8125rem;
+    background: var(--white);
+}
+
+/* Print Styles for Tables */
+@media print {
+    .table-container {
+        box-shadow: none !important;
+        border: 1px solid var(--gray-300) !important;
+        overflow: visible !important;
+    }
+
+    .data-table {
+        page-break-inside: auto;
+    }
+
+    .data-table tr {
+        page-break-inside: avoid;
+        page-break-after: auto;
+    }
+
+    .data-table thead {
+        display: table-header-group;
+    }
+
+    .data-table tfoot {
+        display: table-footer-group;
+    }
+
+    .data-table th,
+    .data-table td {
+        border-color: var(--gray-300) !important;
+        background: var(--white) !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+
+    .action-buttons,
+    .pagination,
+    .table-pagination {
+        display: none !important;
+    }
+}
